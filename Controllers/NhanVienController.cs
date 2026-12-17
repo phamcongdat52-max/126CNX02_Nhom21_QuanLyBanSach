@@ -1,0 +1,116 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using QuanLySachWeb.Data;
+using QuanLySachWeb.Models;
+
+namespace QuanLySachWeb.Controllers;
+
+[Authorize(Roles = "ChuCuaHang")]
+public class NhanVienController(QuanLySachContext db) : Controller
+{
+    [HttpGet]
+    public async Task<IActionResult> Index() =>
+        View((await TaoXML.DanhSach<NhanVien>(db)).OrderBy(x => x.MaNhanVien).ToList());
+
+    [HttpGet]
+    public async Task<IActionResult> Details(string? id)
+    {
+        var item = await TaoXML.ChiTiet<NhanVien>(db, "MaNhanVien", id);
+        return item is null ? NotFound() : View(item);
+    }
+
+    [HttpGet]
+    public IActionResult Create() => View(new NhanVien());
+
+    [HttpPost]
+    public async Task<IActionResult> Create([Bind("MaNhanVien,HoTen,VaiTro,DiaChi,SoDienThoai")] NhanVien input)
+    {
+        if (!ModelState.IsValid) return View(input);
+
+        var doc = await TaoXML.DocTep<NhanVien>(db);
+        if (TaoXML.TimMa(doc, "MaNhanVien", input.MaNhanVien) != null)
+        {
+            ModelState.AddModelError(nameof(input.MaNhanVien), "Mã này đã tồn tại.");
+            return View(input);
+        }
+
+        TaoXML.Them(db, doc, input);
+        try
+        {
+            await db.SaveChangesAsync();
+            if (!await TaoXML.DongBoSauKhiLuu(db))
+                TempData["LoiDongBoXml"] = "Đã lưu dữ liệu SQL Server nhưng chưa cập nhật được XML. Hãy xuất lại XML.";
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError("", "Không thể thêm bản ghi. Hãy kiểm tra mã và dữ liệu đã nhập.");
+            return View(input);
+        }
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(string? id)
+    {
+        var item = await TaoXML.ChiTiet<NhanVien>(db, "MaNhanVien", id);
+        return item is null ? NotFound() : View(item);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Edit(string? id, [Bind("MaNhanVien,HoTen,VaiTro,DiaChi,SoDienThoai")] NhanVien input)
+    {
+        if (id != input.MaNhanVien) return BadRequest();
+
+        if (!ModelState.IsValid) return View(input);
+
+        var doc = await TaoXML.DocTep<NhanVien>(db);
+        var dong = TaoXML.TimMa(doc, "MaNhanVien", id);
+        if (dong == null) return NotFound();
+        input.MaNhanVien = (string)dong.Element("MaNhanVien")!;
+        TaoXML.Sua(db, doc, dong, input);
+        try
+        {
+            await db.SaveChangesAsync();
+            if (!await TaoXML.DongBoSauKhiLuu(db))
+                TempData["LoiDongBoXml"] = "Đã lưu dữ liệu SQL Server nhưng chưa cập nhật được XML. Hãy xuất lại XML.";
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError("", "Không thể lưu thay đổi. Hãy tải lại và thử lại.");
+            return View(input);
+        }
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Delete(string? id)
+    {
+        var item = await TaoXML.ChiTiet<NhanVien>(db, "MaNhanVien", id);
+        return item is null ? NotFound() : View(item);
+    }
+
+    [HttpPost, ActionName(nameof(Delete))]
+    public async Task<IActionResult> ConfirmDelete(string? id)
+    {
+        var doc = await TaoXML.DocTep<NhanVien>(db);
+        var dong = TaoXML.TimMa(doc, "MaNhanVien", id);
+        if (dong == null) return NotFound();
+        var item = TaoXML.DocDong<NhanVien>(dong);
+        TaoXML.Xoa<NhanVien>(db, doc, dong);
+        try
+        {
+            await db.SaveChangesAsync();
+            if (!await TaoXML.DongBoSauKhiLuu(db))
+                TempData["LoiDongBoXml"] = "Đã lưu dữ liệu SQL Server nhưng chưa cập nhật được XML. Hãy xuất lại XML.";
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError("", "Không thể xóa bản ghi. Bản ghi có thể đang được dữ liệu khác tham chiếu.");
+            return View("Delete", item);
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+}
+

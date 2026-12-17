@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DuLieu>
+  <PhieuNhapSach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaPhieuNhap>PN - 01</MaPhieuNhap>
+    <MaNhanVien>NV002</MaNhanVien>
+    <MaSach>S-A01</MaSach>
+    <SoLuongNhap>100</SoLuongNhap>
+    <GiaNhap>25000.00</GiaNhap>
+    <NgayNhap>2026-12-16</NgayNhap>
+  </PhieuNhapSach>
+  <PhieuNhapSach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaPhieuNhap>PN - 02</MaPhieuNhap>
+    <MaNhanVien>NV001</MaNhanVien>
+    <MaSach>S-A03</MaSach>
+    <SoLuongNhap>100</SoLuongNhap>
+    <GiaNhap>100000.00</GiaNhap>
+    <NgayNhap>2026-12-16</NgayNhap>
+  </PhieuNhapSach>
+  <PhieuNhapSach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaPhieuNhap>PN - 03</MaPhieuNhap>
+    <MaNhanVien>NV002</MaNhanVien>
+    <MaSach>S-A02</MaSach>
+    <SoLuongNhap>10</SoLuongNhap>
+    <GiaNhap>50000.00</GiaNhap>
+    <NgayNhap>2026-12-17</NgayNhap>
+  </PhieuNhapSach>
+</DuLieu>

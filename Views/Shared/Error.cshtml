@@ -1,0 +1,14 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Đã xảy ra lỗi";
+}
+
+<section class="panel form-panel">
+    <h1>@ViewData["Title"]</h1>
+    <p>Yêu cầu chưa được xử lý. Vui lòng thử lại sau.</p>
+    @if (Model?.ShowRequestId == true)
+    {
+        <p>Mã yêu cầu <code>@Model.RequestId</code></p>
+    }
+    <a class="btn btn-primary" asp-controller="Sach" asp-action="Index">Về danh mục</a>
+</section>

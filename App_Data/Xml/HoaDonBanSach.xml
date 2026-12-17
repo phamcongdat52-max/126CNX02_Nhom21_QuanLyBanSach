@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DuLieu>
+  <HoaDonBanSach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaHoaDon>HD - 01</MaHoaDon>
+    <MaKhachHang>KH002</MaKhachHang>
+    <NgayLap>2026-12-16T22:44:07</NgayLap>
+    <TrangThai>Cho</TrangThai>
+  </HoaDonBanSach>
+  <HoaDonBanSach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaHoaDon>HD - 02</MaHoaDon>
+    <MaKhachHang>KH001</MaKhachHang>
+    <NgayLap>2026-12-17T16:02:32</NgayLap>
+    <TrangThai>Cho</TrangThai>
+  </HoaDonBanSach>
+</DuLieu>

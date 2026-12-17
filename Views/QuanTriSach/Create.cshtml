@@ -1,0 +1,48 @@
+@model QuanLySachWeb.Models.Sach
+@{ ViewData["Title"] = "Thêm sách"; }
+
+<header class="page-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="panel form-panel" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-grid">
+        <div class="field">
+            <label asp-for="MaSach" class="form-label">Mã sách</label>
+            <input asp-for="MaSach" class="form-control" />
+            <span asp-validation-for="MaSach" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="TenSach" class="form-label">Tên sách</label>
+            <input asp-for="TenSach" class="form-control" />
+            <span asp-validation-for="TenSach" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="TacGia" class="form-label">Tác giả</label>
+            <input asp-for="TacGia" class="form-control" />
+            <span asp-validation-for="TacGia" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="TheLoai" class="form-label">Thể loại</label>
+            <input asp-for="TheLoai" class="form-control" />
+            <span asp-validation-for="TheLoai" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="NhaXuatBan" class="form-label">Nhà xuất bản</label>
+            <input asp-for="NhaXuatBan" class="form-control" />
+            <span asp-validation-for="NhaXuatBan" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="GiaNhap" class="form-label">Giá nhập</label>
+            <input asp-for="GiaNhap" class="form-control" type="number" step="0.01" min="0" />
+            <span asp-validation-for="GiaNhap" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="GiaBan" class="form-label">Giá bán</label>
+            <input asp-for="GiaBan" class="form-control" type="number" step="0.01" min="0" />
+            <span asp-validation-for="GiaBan" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Lưu</button>
+        <a class="btn btn-outline" asp-action="Index">Quay lại</a>
+    </div>
+</form>

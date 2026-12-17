@@ -1,0 +1,25 @@
+@{ ViewData["Title"] = "Đăng nhập"; }
+
+<section class="access">
+<form class="panel form-panel" asp-controller="TaiKhoan" asp-action="DangNhap" method="post">
+<header>
+    <div>
+        <h1>Đăng nhập quản lý</h1><p class="sub">Dành cho chủ cửa hàng và nhân viên.</p>
+    </div>
+</header>
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="form-grid">
+        <label class="field">Tên tài khoản
+            <input name="tenTaiKhoan" autocomplete="username" required />
+        </label>
+        <label class="field">Mật khẩu
+            <input name="matKhau" type="password" autocomplete="current-password" required />
+        </label>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+        <a class="btn btn-outline" asp-controller="Sach" asp-action="Index">Về danh mục</a>
+    </div>
+</form></section>
+
+

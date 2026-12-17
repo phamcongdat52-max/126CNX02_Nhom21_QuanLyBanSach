@@ -1,0 +1,22 @@
+@model QuanLySachWeb.Models.KhachHang
+@{ ViewData["Title"] = "Chi tiết khách hàng"; }
+
+<header class="page-heading"><h1>@ViewData["Title"]</h1></header>
+<section class="panel form-panel">
+<dl class="detail-list">
+    <dt>Mã khách hàng</dt>
+    <dd>@Model.MaKhachHang</dd>
+    <dt>Họ tên</dt>
+    <dd>@Model.HoTen</dd>
+    <dt>Số điện thoại</dt>
+    <dd>@Model.SoDienThoai</dd>
+    <dt>Email</dt>
+    <dd>@Model.Email</dd>
+    <dt>Địa chỉ</dt>
+    <dd>@Model.DiaChi</dd>
+</dl>
+<div class="actions">
+<a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.MaKhachHang">Sửa</a>
+<a class="btn btn-outline" asp-action="Index">Quay lại</a>
+</div>
+</section>

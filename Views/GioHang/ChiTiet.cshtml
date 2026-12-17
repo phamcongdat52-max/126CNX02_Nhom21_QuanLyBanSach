@@ -1,0 +1,26 @@
+@model QuanLySachWeb.Models.Sach
+@{ ViewData["Title"] = Model.TenSach; }
+<section class="panel form-panel">
+    <h1>@Model.TenSach</h1>
+    <p>@Model.TacGia · @Model.TheLoai</p>
+    <dl class="detail-list">
+        <dt>Mã sách</dt><dd>@Model.MaSach</dd>
+        <dt>Nhà xuất bản</dt><dd>@(Model.NhaXuatBan ?? "Chưa cập nhật")</dd>
+        <dt>Giá bán</dt><dd>@Model.GiaBan.ToString("N0") đ</dd>
+        <dt>Tồn kho</dt><dd>@Model.SoLuongTon cuốn</dd>
+    </dl>
+    @if (Model.SoLuongTon > 0)
+    {
+        <form asp-action="CapNhat" method="post" class="actions">
+            <input type="hidden" name="maSach" value="@Model.MaSach"/>
+            <input type="hidden" name="them" value="true"/>
+            <label>Số lượng <input type="number" name="soLuong" min="1" max="@Math.Min(100, Model.SoLuongTon)" value="1" required/></label>
+            <button class="btn btn-primary">Thêm vào giỏ</button>
+            @if (!User.IsInRole("NhanVien") && !User.IsInRole("ChuCuaHang"))
+            {
+                <button class="btn btn-outline" type="submit" name="muaNgay" value="@Model.MaSach" formaction="@Url.Action("MuaNgay")">Mua ngay</button>
+            }
+        </form>
+    }
+    <a asp-controller="Sach" asp-action="Index">Về danh mục</a>
+</section>

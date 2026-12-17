@@ -1,0 +1,64 @@
+@{
+    ViewData["Title"] = "Quản lý dữ liệu XML";
+    var cacBang = new List<(string TenBang, string TenHienThi)>
+    {
+        ("NhanVien", "Nhân viên"),
+        ("KhachHang", "Khách hàng"),
+        ("TaiKhoan", "Tài khoản"),
+        ("Sach", "Sách"),
+        ("PhieuNhapSach", "Phiếu nhập sách"),
+        ("HoaDonBanSach", "Hóa đơn bán sách"),
+        ("ChiTietHoaDon", "Chi tiết hóa đơn")
+    };
+}
+
+<header class="page-heading">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>Xuất dữ liệu của 7 bảng và xem kết quả bằng XSLT.</p>
+    </div>
+    <div class="actions">
+        <a class="btn btn-primary" asp-action="XuatTatCa">Xuất tất cả XML (.zip)</a>
+    </div>
+</header>
+
+@if (TempData["ThongBao"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<section class="panel">
+    <h2>Danh sách file XML</h2>
+    <p>File được lưu trong <code>App_Data/Xml</code> và tự cập nhật sau khi chương trình lưu dữ liệu thành công. Tệp tài khoản không chứa mật khẩu.</p>
+    <div class="table-responsive">
+        <table class="table" data-no-filter>
+            <thead>
+                <tr><th>Thực thể</th><th>Tên file</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var bang in cacBang)
+            {
+                <tr>
+                    <td><strong>@bang.TenHienThi</strong></td>
+                    <td><code>@(bang.TenBang).xml</code></td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn btn-outline" asp-action="XuatBang" asp-route-bang="@bang.TenBang">Tải XML</a>
+                            <a class="btn btn-outline" asp-action="XemBang" asp-route-bang="@bang.TenBang">Xem XSLT</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+<form class="panel form-panel" asp-action="Nhap" method="post" enctype="multipart/form-data">
+    <h2>Nhập danh mục sách</h2>
+    <p>Nhập file Sach.xml để thêm hoặc cập nhật thông tin sách. Số lượng tồn kho được quản lý qua nhập kho và bán sách.</p>
+    <label class="field">
+        Tệp XML tối đa 1 MB
+        <input type="file" name="tep" accept=".xml,application/xml,text/xml" required />
+    </label>
+    <button class="btn btn-primary" type="submit">Kiểm tra và nhập</button>
+</form>

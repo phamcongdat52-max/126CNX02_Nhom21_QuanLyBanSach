@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DuLieu>
+  <KhachHang xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaKhachHang>KH001</MaKhachHang>
+    <HoTen>Phạm Công Đạt</HoTen>
+    <SoDienThoai>0123456789</SoDienThoai>
+    <Email>dat@gmail.com</Email>
+    <DiaChi>Đà nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaKhachHang>KH002</MaKhachHang>
+    <HoTen>Phạm Văn A</HoTen>
+    <SoDienThoai>0987654321</SoDienThoai>
+  </KhachHang>
+  <KhachHang xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaKhachHang>KH003</MaKhachHang>
+    <HoTen>Nguyên Lý Luật</HoTen>
+    <SoDienThoai>0198765432</SoDienThoai>
+    <Email>luat@gmail.com</Email>
+    <DiaChi>Quảng Nam</DiaChi>
+  </KhachHang>
+</DuLieu>

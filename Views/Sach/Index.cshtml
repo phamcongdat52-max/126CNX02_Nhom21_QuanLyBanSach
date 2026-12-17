@@ -1,0 +1,122 @@
+@model IReadOnlyList<QuanLySachWeb.Models.Sach>
+@{
+    ViewData["Title"] = "Danh mục sách";
+    var keyword = ViewBag.TuKhoa as string;
+    var selectedCategory = ViewBag.DangChon as string;
+    var filtered = Context.Request.Query.Count > 0 || !string.IsNullOrWhiteSpace(keyword) || !string.IsNullOrWhiteSpace(selectedCategory);
+}
+
+@if (TempData["LoiGio"] is string loi) { <p class="notice" role="alert">@loi</p> }
+<header class="page-heading">
+    <h1>Danh mục sách</h1>
+    @if (User.IsInRole("ChuCuaHang") || User.IsInRole("NhanVien"))
+    {
+        <a asp-controller="QuanTriSach" asp-action="Index" class="btn btn-primary">Quản lý sách</a>
+    }
+</header>
+
+<form class="search-bar" asp-controller="Sach" asp-action="Index" method="get" role="search">
+    <label class="field" for="tuKhoa">Tên sách, mã, tác giả hoặc thể loại
+        <input id="tuKhoa" name="tuKhoa" value="@keyword" type="search" placeholder="Ví dụ: Lập trình C#" />
+    </label>
+    <label class="field">Thể loại
+        <select name="theLoai">
+            <option value="">Tất cả thể loại</option>
+            @foreach (var category in (IEnumerable<string>)ViewBag.TheLoai)
+            {
+                <option value="@category" selected="@(category == selectedCategory)">@category</option>
+            }
+        </select>
+    </label>
+    <label class="field">Sắp xếp
+        <select name="sapXep">
+            <option value="">Tên sách A–Z</option>
+            <option value="tang" selected="@(ViewBag.SapXep == "tang")">Giá thấp đến cao</option>
+            <option value="giam" selected="@(ViewBag.SapXep == "giam")">Giá cao đến thấp</option>
+        </select>
+    </label>
+    <label class="field">Giá từ (đ)<input type="number" min="0" name="tuGia" value="@ViewBag.TuGia" /></label>
+    <label class="field">Đến giá (đ)<input type="number" min="0" name="denGia" value="@ViewBag.DenGia" /></label>
+    <label><input style="width:auto" type="checkbox" name="conHang" value="true" checked="@ViewBag.ConHang" /> Chỉ còn hàng</label>
+    <button type="submit" class="btn btn-primary">Tìm sách</button>
+    @if (filtered)
+    {
+        <a class="btn btn-outline" asp-action="Index">Xóa bộ lọc</a>
+    }
+</form>
+@if (ViewBag.LoiGia != null) { <p class="notice">@ViewBag.LoiGia</p> }
+<div class="page-heading">
+    <h2>@(filtered ? "Kết quả tìm kiếm" : "Tất cả sách")</h2>
+    <p>@Model.Count đầu sách</p>
+</div>
+
+@if (Model.Count == 0)
+{
+    <section class="panel">
+        @if (filtered)
+        {
+            <h2>Không có sách phù hợp</h2>
+            <a class="btn btn-outline" asp-action="Index">Xem toàn bộ danh mục</a>
+        }
+        else
+        {
+            <h2>Danh mục chưa có sách</h2>
+            @if (User.IsInRole("ChuCuaHang") || User.IsInRole("NhanVien"))
+            {
+                <a class="btn btn-primary" asp-controller="QuanTriSach" asp-action="Create">Thêm sách đầu tiên</a>
+                @if (User.IsInRole("ChuCuaHang"))
+                {
+                    <a class="btn btn-outline" asp-controller="XmlSach" asp-action="Index">Nhập danh mục XML</a>
+                }
+            }
+            else
+            {
+                <p>Chủ cửa hàng và nhân viên có thể đăng nhập để thêm sách và quản lý kho.</p>
+                <a class="btn btn-primary" asp-controller="TaiKhoan" asp-action="DangNhap">Đăng nhập quản lý</a>
+            }
+        }
+    </section>
+}
+else
+{
+    <section class="grid" aria-label="Danh sách sách">
+        @foreach (var sach in Model)
+        {
+            <article class="book">
+                <div class="cover-wrap" aria-hidden="true">
+                    <div class="cover"><span>@sach.TenSach</span></div>
+                </div>
+                <div class="info">
+                    <p class="cat">@sach.TheLoai</p>
+                    <h2><a asp-controller="GioHang" asp-action="ChiTiet" asp-route-maSach="@sach.MaSach">@sach.TenSach</a></h2>
+                    <p class="book-meta">@sach.TacGia</p>
+                    <p class="book-meta">@sach.MaSach · @(sach.SoLuongTon > 0 ? $"Còn {sach.SoLuongTon} cuốn" : "Hết hàng")</p>
+                    <div class="book-order">
+                        <strong class="price">@sach.GiaBan.ToString("N0") đ</strong>
+                        @if (sach.SoLuongTon > 0)
+                        {
+                            <form method="post" asp-controller="GioHang" asp-action="CapNhat">
+                                <input type="hidden" name="maSach" value="@sach.MaSach"/>
+                                <input type="hidden" name="them" value="true"/>
+                                <input type="hidden" name="soLuong" value="1"/>
+                                <button class="btn btn-outline">Thêm vào giỏ</button>
+                            </form>
+                            @if (User.IsInRole("NhanVien") || User.IsInRole("ChuCuaHang"))
+                            {
+                            <a class="btn btn-outline" asp-controller="BanSach" asp-action="DatMua"
+                               asp-route-maSach="@sach.MaSach" aria-label="Đặt mua @sach.TenSach">Mua ngay</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-primary" asp-controller="GioHang" asp-action="ThanhToan"
+                                   asp-route-muaNgay="@sach.MaSach" aria-label="Mua ngay @sach.TenSach">Mua ngay</a>
+                            }
+                        }
+                    </div>
+                </div>
+            </article>
+        }
+    </section>
+}
+
+

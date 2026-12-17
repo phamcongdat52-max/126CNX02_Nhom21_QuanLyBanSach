@@ -1,0 +1,37 @@
+@model QuanLySachWeb.Controllers.CapTaiKhoan
+@{ ViewData["Title"] = "Cấp tài khoản nhân viên"; }
+
+<header class="page-heading">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>Chọn mã nhân viên đã có và đặt mật khẩu ít nhất 12 ký tự.</p>
+    </div>
+</header>
+
+<form class="panel form-panel" asp-controller="TaiKhoan" asp-action="Cap" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="form-grid">
+        <label class="field">Mã nhân viên
+            <select asp-for="MaNhanVien" required>
+                <option value="">Chọn nhân viên chưa có tài khoản</option>
+                @foreach (var nv in ViewBag.NhanVien)
+                {
+                    <option value="@nv.MaNhanVien">@nv.MaNhanVien - @nv.HoTen (@(nv.VaiTro ?? "Chưa phân công"))</option>
+                }
+            </select>
+            <span asp-validation-for="MaNhanVien" class="text-danger"></span>
+        </label>
+        <label class="field">Tên tài khoản
+            <input asp-for="TenTaiKhoan" autocomplete="off" />
+            <span asp-validation-for="TenTaiKhoan" class="text-danger"></span>
+        </label>
+        <label class="field">Mật khẩu
+            <input asp-for="MatKhau" type="password" autocomplete="new-password" minlength="12" />
+            <span asp-validation-for="MatKhau" class="text-danger"></span>
+        </label>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Cấp tài khoản</button>
+        <a class="btn btn-outline" asp-controller="QuanLy" asp-action="TaiKhoan">Về danh sách</a>
+    </div>
+</form>

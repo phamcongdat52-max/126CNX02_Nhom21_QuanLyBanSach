@@ -1,0 +1,35 @@
+@model QuanLySachWeb.Models.KhachHang
+@{ ViewData["Title"] = "Sửa khách hàng"; }
+
+<header class="page-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="panel form-panel" asp-action="Edit" asp-route-id="@Model.MaKhachHang" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="MaKhachHang" type="hidden" />
+    <p>Mã khách hàng: @Model.MaKhachHang</p>
+    <div class="form-grid">
+        <div class="field">
+            <label asp-for="HoTen" class="form-label">Họ tên</label>
+            <input asp-for="HoTen" class="form-control" />
+            <span asp-validation-for="HoTen" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="SoDienThoai" class="form-label">Số điện thoại</label>
+            <input asp-for="SoDienThoai" class="form-control" />
+            <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="field">
+            <label asp-for="DiaChi" class="form-label">Địa chỉ</label>
+            <input asp-for="DiaChi" class="form-control" />
+            <span asp-validation-for="DiaChi" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Lưu</button>
+        <a class="btn btn-outline" asp-action="Index">Quay lại</a>
+    </div>
+</form>

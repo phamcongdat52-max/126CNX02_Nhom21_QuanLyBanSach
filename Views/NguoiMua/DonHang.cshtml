@@ -1,0 +1,27 @@
+@model List<HoaDonBanSach>
+@{
+    ViewData["Title"] = "Đơn của tôi";
+    List<ChiTietHoaDon> chiTiet = ViewBag.ChiTiet;
+    Dictionary<string,string> sach = ViewBag.Sach;
+}
+<header class="page-heading"><h1>Đơn của tôi</h1><a asp-controller="Sach" asp-action="Index">Tiếp tục mua sách</a></header>
+@if (TempData["DonMoi"] is string ma)
+{
+    <p class="notice" role="status">Đặt hàng thành công. Mã đơn của bạn là <strong>@ma</strong>.</p>
+}
+@if (Model.Count == 0) { <p class="empty-state">Bạn chưa có đơn mua nào.</p> }
+@foreach (var hd in Model)
+{
+    var ds = chiTiet.Where(c => c.MaHoaDon == hd.MaHoaDon).ToList();
+    <section class="panel invoice">
+        <header class="page-heading"><h2>@hd.MaHoaDon</h2><strong>@(hd.TrangThai == "Cho" ? "Chờ thanh toán tại quầy" : "Đã thanh toán")</strong></header>
+        <p>@hd.NgayLap.ToString("dd/MM/yyyy HH:mm")</p>
+        @foreach (var ct in ds)
+        {
+            <div class="page-heading"><span>@sach.GetValueOrDefault(ct.MaSach,ct.MaSach) · @ct.SoLuongMua × @ct.DonGia.ToString("N0") đ</span>
+            <strong>@((ct.SoLuongMua * ct.DonGia).ToString("N0")) đ</strong></div>
+        }
+        <h3>Tổng cộng @ds.Sum(c => c.SoLuongMua * c.DonGia).ToString("N0") đ</h3>
+        @if (hd.TrangThai == "Cho") { <p>Đưa mã @hd.MaHoaDon cho nhân viên khi nhận sách và thanh toán.</p> }
+    </section>
+}

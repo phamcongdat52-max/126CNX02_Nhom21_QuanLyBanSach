@@ -1,0 +1,28 @@
+@model List<QuanLySachWeb.Controllers.DongGio>
+@{
+    ViewData["Title"] = "Thanh toán";
+    KhachHang kh = ViewBag.Khach;
+}
+<header class="page-heading"><h1>Thanh toán</h1>@if (ViewBag.TrucTiep)
+{
+    <a asp-action="ChiTiet" asp-route-maSach="@Model[0].MaSach">Đổi số lượng</a>
+}
+else { <a asp-action="Index">Sửa giỏ hàng</a> }</header>
+<section class="panel">
+    <h2>Nhận sách và thanh toán tại cửa hàng</h2>
+    <p>@kh.HoTen · @kh.SoDienThoai</p>
+    <p>Xuất trình mã đơn khi nhận sách. Nhân viên sẽ xác nhận sau khi thu tiền.</p>
+</section>
+<section class="panel">
+    <h2>Kiểm tra đơn mua</h2>
+    @foreach (var row in Model)
+    {
+        <div class="page-heading"><span>@row.Sach!.TenSach · @row.SoLuong × @row.Sach.GiaBan.ToString("N0") đ</span>
+        <strong>@((row.SoLuong * row.Sach.GiaBan).ToString("N0")) đ</strong></div>
+    }
+    <form asp-action="DatHang" method="post" class="page-heading" onsubmit="this.querySelector('button').disabled=true">
+        <input type="hidden" name="maPhieu" value="@ViewBag.MaPhieu" />
+        <h2>Tổng cộng @Model.Sum(x => x.Sach!.GiaBan * x.SoLuong).ToString("N0") đ</h2>
+        <button class="btn btn-primary">Xác nhận đặt hàng</button>
+    </form>
+</section>

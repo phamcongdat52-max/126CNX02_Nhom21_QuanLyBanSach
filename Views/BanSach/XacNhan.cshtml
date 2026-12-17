@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "Thông tin đặt mua"; }
+
+<header class="page-heading"><h1>@ViewData["Title"]</h1></header>
+<section class="panel form-panel">
+    @if (TempData["ThongBao"] is string message)
+    {
+        <p class="notice" role="status">@message</p>
+        <p>Giữ mã đơn để cung cấp khi thanh toán tại cửa hàng.</p>
+    }
+    else
+    {
+        <p>Tra cứu sách trong danh mục để gửi yêu cầu đặt mua.</p>
+    }
+    <a class="btn btn-primary" asp-controller="Sach" asp-action="Index">Về danh mục</a>
+</section>

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DuLieu>
+  <Sach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaSach>S-A01</MaSach>
+    <TenSach>Lập Trình C</TenSach>
+    <TacGia>OK</TacGia>
+    <TheLoai>Sách giáo khoa</TheLoai>
+    <NhaXuatBan>Kim Đồng</NhaXuatBan>
+    <GiaNhap>25000.00</GiaNhap>
+    <GiaBan>45000.00</GiaBan>
+    <SoLuongTon>100</SoLuongTon>
+  </Sach>
+  <Sach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaSach>S-A02</MaSach>
+    <TenSach>Cơ sở dữ liệu</TenSach>
+    <TacGia>OK</TacGia>
+    <TheLoai>Sách giáo khoa</TheLoai>
+    <NhaXuatBan>Kim Đồng</NhaXuatBan>
+    <GiaNhap>50000.00</GiaNhap>
+    <GiaBan>60000.00</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+  </Sach>
+  <Sach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaSach>S-A03</MaSach>
+    <TenSach>Mắt Biếc</TenSach>
+    <TacGia>Nguyên Nhật Ánh</TacGia>
+    <TheLoai>Tiểu Thuyết</TheLoai>
+    <NhaXuatBan>Kim Đồng</NhaXuatBan>
+    <GiaNhap>100000.00</GiaNhap>
+    <GiaBan>120000.00</GiaBan>
+    <SoLuongTon>98</SoLuongTon>
+  </Sach>
+</DuLieu>

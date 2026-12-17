@@ -1,0 +1,68 @@
+@model IReadOnlyList<QuanLySachWeb.Models.Sach>
+@{ ViewData["Title"] = "Quản lý sách"; }
+<header class="page-heading">
+    <h1>Quản lý sách</h1>
+    <div class="actions">
+        @if (User.IsInRole("ChuCuaHang"))
+        {
+            <a class="btn btn-outline" asp-controller="XmlSach" asp-action="Index">Nhập từ XML</a>
+        }
+        <a class="btn btn-primary" asp-action="Create">+ Thêm sách</a>
+    </div>
+</header>
+<div class="inventory-summary">
+    <a asp-action="Index">Đầu sách<strong>@Model.Count</strong></a>
+    <a asp-action="Index" asp-route-sapHet="true">Tồn từ 5 cuốn trở xuống<strong>@Model.Count(s => s.SoLuongTon <= 5)</strong></a>
+    <a asp-controller="QuanLy" asp-action="HoaDon" asp-route-trangThai="Cho">Chờ thanh toán<strong>@ViewBag.Cho</strong></a>
+</div>
+<section class="records">
+    <div class="search-bar" id="bookFilters">
+        <label>Tìm sách<input type="search" placeholder="Tên sách, mã sách, tác giả" /></label>
+        <label>Thể loại<select id="category">
+            <option value="">Tất cả thể loại</option>
+            @foreach (var category in Model.Select(s => s.TheLoai).Distinct().OrderBy(c => c))
+            {
+                <option>@category</option>
+            }
+        </select></label>
+        <label>Tồn kho<select id="stock">
+            <option value="all">Tất cả sách</option>
+            <option value="low">Từ 5 cuốn trở xuống</option>
+            <option value="out">Hết hàng</option>
+        </select></label>
+        <label>Sắp xếp<select id="sort">
+            <option value="name">Tên sách A–Z</option>
+            <option value="asc">Giá tăng dần</option>
+            <option value="desc">Giá giảm dần</option>
+        </select></label>
+    </div>
+    <div class="sec"><h2>Danh sách sách</h2><output class="count">@Model.Count đầu sách</output></div>
+    <div class="grid" id="inventory">
+    @foreach (var item in Model)
+    {
+        <article class="book" data-category="@item.TheLoai" data-stock="@item.SoLuongTon"
+                 data-price="@item.GiaBan.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+            <div class="cover-wrap" aria-hidden="true">
+                <div class="cover"><span>@item.TenSach</span></div>
+                @if (item.SoLuongTon <= 5)
+                {
+                    <span class="badge">@(item.SoLuongTon == 0 ? "Hết hàng" : "Sắp hết")</span>
+                }
+            </div>
+            <div class="info">
+                <span class="cat">@item.TheLoai · @item.MaSach</span>
+                <h3>@item.TenSach</h3>
+                <span class="au">@item.TacGia · @item.NhaXuatBan</span>
+                <div class="meta">Tồn @item.SoLuongTon cuốn · Nhập @item.GiaNhap.ToString("N0") đ</div>
+                <strong class="price">@item.GiaBan.ToString("N0") đ</strong>
+                <div class="row-actions">
+                    <a asp-action="Details" asp-route-id="@item.MaSach">Xem</a>
+                    <a asp-action="Edit" asp-route-id="@item.MaSach">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@item.MaSach">Xóa</a>
+                </div>
+            </div>
+        </article>
+    }
+    </div>
+    <p class="empty-state" hidden="@(Model.Count > 0)">@(Model.Count == 0 ? "Chưa có sách trong kho." : "Không tìm thấy sách phù hợp.")</p>
+</section>

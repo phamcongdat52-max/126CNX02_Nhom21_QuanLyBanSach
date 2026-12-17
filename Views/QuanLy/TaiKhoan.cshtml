@@ -1,0 +1,16 @@
+@model List<QuanLySachWeb.Models.TaiKhoan>
+@{ ViewData["Title"] = "Quản lý tài khoản"; }
+<header class="page-heading"><h1>Quản lý tài khoản</h1>
+<a class="btn btn-primary" asp-controller="TaiKhoan" asp-action="Cap">Cấp tài khoản</a>
+</header>
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th>Tên tài khoản</th><th>Mã nhân viên</th><th>Mã khách hàng</th><th>Quyền hạn</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr><td>@item.TenTaiKhoan</td><td>@(item.MaNhanVien ?? "—")</td><td>@(item.MaKhachHang ?? "—")</td><td><span class="role @(item.QuyenHan == "ChuCuaHang" ? "owner" : "")">@(item.QuyenHan == "ChuCuaHang" ? "Chủ cửa hàng" : item.QuyenHan == "KhachHang" ? "Khách hàng" : "Nhân viên")</span></td></tr>
+        }
+        </tbody>
+    </table>
+</div>

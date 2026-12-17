@@ -1,0 +1,36 @@
+@model QuanLySachWeb.Models.PhieuNhapSach
+@{
+    bool xoa = ViewBag.Xoa == true;
+    ViewData["Title"] = xoa ? "Xóa phiếu nhập" : "Sửa phiếu nhập";
+    string gia = Model.GiaNhap.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+}
+<header class="page-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="panel form-panel" asp-action="DieuChinh" asp-route-id="@Model.MaPhieuNhap" method="post">
+    <input type="hidden" name="xoa" value="@(xoa ? "true" : "false")" />
+    <input type="hidden" name="soLuongCu" value="@Model.SoLuongNhap" />
+    <input type="hidden" name="giaCu" value="@gia" />
+    <h2>Phiếu @Model.MaPhieuNhap</h2>
+    <p>Mã sách <strong>@Model.MaSach</strong> · Nhân viên @Model.MaNhanVien · Ngày nhập @Model.NgayNhap.ToString("dd/MM/yyyy")</p>
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    @if (xoa)
+    {
+        <p>Phiếu này ghi nhận <strong>@Model.SoLuongNhap cuốn</strong> với giá @Model.GiaNhap.ToString("N2") đ/cuốn.</p>
+        <p class="notice">Xóa phiếu sẽ trừ @Model.SoLuongNhap cuốn khỏi tồn kho. Bạn có chắc chắn muốn xóa?</p>
+    }
+    else
+    {
+        <div class="form-grid">
+            <label class="field">Số lượng nhập
+                <input name="soLuong" type="number" min="1" max="100000" required value="@Model.SoLuongNhap" />
+            </label>
+            <label class="field">Giá nhập trên phiếu (đ/cuốn)
+                <input name="gia" type="number" min="0" step="0.01" required value="@gia" />
+            </label>
+        </div>
+        <p>Tồn kho sẽ thay đổi theo chênh lệch so với @Model.SoLuongNhap cuốn ban đầu. Giá mới chỉ áp dụng cho phiếu này.</p>
+    }
+    <div class="actions">
+        <button type="submit" class="btn @(xoa ? "btn-danger" : "btn-primary")">@(xoa ? "Xác nhận xóa" : "Lưu thay đổi")</button>
+        <a class="btn btn-outline" asp-controller="QuanLy" asp-action="PhieuNhap">Hủy</a>
+    </div>
+</form>

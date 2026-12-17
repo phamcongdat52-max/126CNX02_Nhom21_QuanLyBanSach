@@ -1,0 +1,39 @@
+@model QuanLySachWeb.Controllers.BaoCaoBanSach
+@{ ViewData["Title"] = "Báo cáo bán sách"; }
+<h1>Báo cáo bán sách</h1>
+<form class="filter" method="get">
+    <label class="field">Từ ngày <input type="date" name="tuNgay" value="@Context.Request.Query["tuNgay"]" /></label>
+    <label class="field">Đến ngày <input type="date" name="denNgay" value="@Context.Request.Query["denNgay"]" /></label>
+    <button class="btn btn-primary">Xem báo cáo</button>
+    <a class="btn btn-outline" asp-action="BaoCao">Toàn bộ thời gian</a>
+</form>
+<div asp-validation-summary="All" role="alert"></div>
+@if (ViewData.ModelState.IsValid)
+{
+    <div class="summary-grid">
+        <div class="metric"><span>Doanh thu đã thanh toán</span><strong>@Model.DoanhThu.ToString("N0") đ</strong></div>
+        <div class="metric"><span>Số cuốn đã bán</span><strong>@Model.SoLuongBan</strong></div>
+        <div class="metric"><span>Đầu sách sắp hết</span><strong>@Model.Sach.Count(s => s.SoLuongTon <= 5)</strong></div>
+    </div>
+    <div class="table-responsive" tabindex="0" role="region" aria-label="Bán hàng và tồn kho">
+        <table class="table">
+            <thead><tr><th>Mã sách</th><th>Tên sách</th><th>Đã bán trong kỳ</th><th>Tồn kho hiện tại</th><th>Tình trạng</th></tr></thead>
+            <tbody>
+            @foreach (var sach in Model.Sach)
+            {
+                <tr>
+                    <td>@sach.MaSach</td>
+                    <td>@sach.TenSach</td>
+                    <td>@Model.DaBan.GetValueOrDefault(sach.MaSach)</td>
+                    <td>@sach.SoLuongTon</td>
+                    <td>
+                        @if (sach.SoLuongTon == 0) { <strong class="text-danger">Hết hàng</strong> }
+                        else if (sach.SoLuongTon <= 5) { <strong class="stock-low">Cần nhập thêm</strong> }
+                        else { <span>Còn hàng</span> }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

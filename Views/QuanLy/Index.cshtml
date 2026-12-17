@@ -1,0 +1,15 @@
+@{ ViewData["Title"] = "Quản lý cửa hàng"; }
+<h1>Quản lý cửa hàng</h1>
+<div class="summary-grid">
+    <a href="@Url.Action("Index","QuanTriSach")">Đầu sách<strong>@ViewBag.Sach</strong></a>
+    <a asp-action="HoaDon" asp-route-trangThai="Cho">Hóa đơn chờ thanh toán<strong>@ViewBag.Cho</strong></a>
+    <a asp-controller="QuanTriSach" asp-action="Index" asp-route-sapHet="true">Tồn từ 5 cuốn trở xuống<strong>@ViewBag.SapHet</strong></a>
+</div>
+<section class="panel">
+    <h2>Nghiệp vụ tại quầy</h2>
+    <div class="actions">
+        <a class="btn btn-primary" asp-controller="Sach" asp-action="Index">Chọn sách lập hóa đơn</a>
+        <a class="btn btn-outline" asp-action="HoaDon">Danh sách hóa đơn</a>
+        <a class="btn btn-outline" asp-action="PhieuNhap">Sổ nhập kho</a>
+    </div>
+</section>

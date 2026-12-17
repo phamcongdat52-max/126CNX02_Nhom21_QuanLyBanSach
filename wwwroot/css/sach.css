@@ -1,0 +1,146 @@
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--accent)}
+.logo .mk{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+.logo svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo b{font-size:21px;font-weight:700;letter-spacing:-.3px}
+.intro{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:48px 56px;color:#fff;background:linear-gradient(160deg,#16336b,#2b5cb8)}
+.intro .logo{color:#fff}
+.intro .logo .mk{background:rgba(255,255,255,.18)}
+.intro h1{font-size:34px;line-height:1.25;font-weight:700;max-width:460px;letter-spacing:-.4px}
+.intro p{margin-top:14px;color:#cbd9f3;max-width:420px}
+.spines{display:flex;align-items:flex-end;gap:7px}
+.spines i{width:30px;border-radius:4px 4px 0 0;transform-origin:bottom;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.spines i:nth-child(2){animation-delay:.07s}.spines i:nth-child(3){animation-delay:.14s}.spines i:nth-child(4){animation-delay:.21s}.spines i:nth-child(5){animation-delay:.28s}.spines i:nth-child(6){animation-delay:.35s}.spines i:nth-child(7){animation-delay:.42s}
+@keyframes rise{from{transform:scaleY(0)}}
+.mast .logo{gap:12px;color:#fff}
+.mast .logo .mk{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#f6dc95,#b88a2e);box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.mast .logo svg{width:22px;height:22px;stroke:#1a2b58}
+.mast .logo b{font:italic 700 32px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.3px;color:#f6e3ac}
+.mast .logo small{margin-top:4px;font-size:10.5px;letter-spacing:.16em;color:#9fb0d6}
+:root {
+    --paper:#f3f5f9; --ink:#1f2a3a; --line:#e2e7ef; --muted:#52637a;
+    --accent:#1f4a9c; --accent-dark:#173a7d; --wash:#eef3fc;
+    --shadow:0 5px 20px #14295a09;
+}
+body {font: 15px/1.55 "Be Vietnam Pro","Segoe UI",sans-serif}
+.mast {
+    display:flex; align-items:center; gap:24px; padding:0 2.5%; min-height:74px;
+    background:linear-gradient(#14295a,#0e1f47); box-shadow:0 6px 20px #0e1f4725;
+    border-bottom:2px solid #dbb663; color:white;
+}
+.mast nav {display:flex; flex:1; align-self:stretch; overflow-x:auto; scrollbar-width:thin}
+.mast nav a {
+    display:flex; align-items:center; padding:0 clamp(9px,.85vw,18px);
+    color:#d4def4; white-space:nowrap; text-decoration:none; font-weight:500;
+    border-bottom:3px solid transparent; transition:background .2s,color .2s;
+}
+.mast nav a:hover {background:#ffffff13;color:white}
+.mast nav a[aria-current] {
+    color:#ffe3a1; border-color:#efca74;
+    background:linear-gradient(transparent,#e3c27a24)
+}
+.mast form {display:flex;align-items:center;gap:12px}
+.avatar {display:grid;place-items:center;border-radius:50%;width:36px;height:36px;
+    background:linear-gradient(135deg,#f6dc95,#c59538);color:#14295a;font-weight:700}
+.identity {max-width:10rem;overflow-wrap:anywhere;font-weight:600}
+.identity small {display:block;color:#bfceee;font-weight:400}
+.mast .btn {background:transparent;border:1px solid #d4b56c;color:#ffe3a1;font-size:14px}
+.mast .btn:hover {background:#ffe3a1;color:#14295a}
+.mast :focus-visible {outline:2px solid white;outline-offset:-3px}
+.app-shell .page-content {width:min(94%,78rem);padding-block:34px}
+.app-shell h1 {font-size:clamp(24px,2vw,32px);letter-spacing:-.025em;color:#14295a}
+.page-heading {margin-bottom:22px}
+.app-shell :is(.panel,.records,.search-bar,.book-card,.table-responsive,.metric) {
+    border-radius:14px;box-shadow:var(--shadow)
+}
+.records .table-responsive {border-radius:0;box-shadow:none}
+.records h2 {font-size:18px;color:#14295a}
+.records .table th,.table thead th {color:#425476;background:#f1f5fb;font-size:14px;font-weight:600}
+.table tbody tr:hover td {background:#f6f9ff}
+.records .row-actions a {display:inline-grid;place-items:center;min-width:48px;min-height:44px;background:#f1f5fc;border-color:transparent}
+.records .row-actions a:hover {border-color:currentColor}
+.inventory-summary a {border-radius:12px;border-left:4px solid #dcaa45}
+.inventory-summary a:first-child {background:linear-gradient(120deg,#14295a,#285bb3)}
+.inventory-summary a:last-child {border-left-color:#5084df}
+.app-shell .btn,.field :is(input,select) {min-height:44px;border-radius:9px}
+.btn-primary {background:#1f4a9c;box-shadow:0 3px 7px #1f4a9c22}
+.page-content:has(> .form-panel) {max-width:50rem}
+.form-panel .field {color:#344665;font-weight:600}
+.field :is(input,select) {font-weight:400;color:var(--ink)}
+.field :is(input,select):focus {outline:2px solid #3264b6;outline-offset:1px}
+.book-card .book-cover {border-block:3px double #e3c27a;font-family:Georgia,serif}
+.login-page :is(.mast,.site-footer) {display:none}
+.login-page #main {width:100%;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh;background:white}
+.login-page .intro h1 {color:white;font-size:clamp(30px,3vw,46px);line-height:1.25}
+.intro .logo b {font:italic bold 34px Georgia}
+.intro p {font-size:17px}
+.access {display:grid;place-items:center;padding:24px}
+.access .form-panel {width:min(100%,390px);border:0;padding:0;box-shadow:none;margin:0}
+.access header {margin-bottom:28px}
+.access header p {color:var(--muted);margin-top:10px}
+.access .actions {margin-top:24px;display:grid}
+.access .field input,.access .btn {min-height:48px}
+@media(max-width:1450px) {
+    .workspace .mast {flex-wrap:wrap;justify-content:space-between;gap:0;padding-top:12px}
+    .workspace .mast nav {order:3;flex:0 0 100%;min-height:54px;margin-top:8px;border-top:1px solid #ffffff24}
+}
+@media(max-width:800px) {
+    .mast {flex-wrap:wrap;justify-content:space-between;gap:0;padding:12px 14px 0}
+    .mast nav {order:3;flex:0 0 100%;min-height:52px;margin-top:8px}
+    .login-page #main {grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .intro {padding:20px 6%;gap:16px}
+    .intro p,.spines {display:none}
+    .login-page .intro h1 {font-size:23px}
+    .access {align-items:start;padding:36px 6%}
+    .app-shell .page-content {padding-block:22px}
+}
+@media(max-width:550px) {
+    .identity {display:none}
+    .mast .btn {padding-inline:10px}
+    .mast .logo b {font-size:26px}
+}
+@media(prefers-reduced-motion:reduce) {
+    .spines i {animation:none}
+    .mast nav a {transition:none}
+}
+
+
+/* Menu quản lý */
+.workspace .mast {position:relative;z-index:20;overflow:visible;flex-wrap:wrap}
+.workspace .mast nav {overflow:visible;flex-wrap:wrap;align-items:stretch}
+.book-menu {position:relative;display:flex;min-height:48px}
+.book-menu summary {
+    display:flex;align-items:center;gap:9px;height:100%;min-height:48px;
+    padding:0 13px;cursor:pointer;color:#d4def4;font-weight:500;list-style:none;
+    white-space:nowrap;border-bottom:3px solid transparent;box-sizing:border-box
+}
+.book-menu summary::-webkit-details-marker {display:none}
+.book-menu summary::after {
+    content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg)
+}
+.book-menu[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.book-menu summary:hover,.book-menu.selected summary,.book-menu[open] summary {
+    background:#ffffff10;color:#ffe2a0;border-color:#dbb663
+}
+.book-menu[open] {z-index:2}
+.book-submenu {
+    position:absolute;top:100%;left:0;min-width:218px;padding:6px;
+    background:white;border:1px solid #dce3f0;border-radius:0 0 12px 12px;
+    box-shadow:0 12px 28px #0e1f4726
+}
+.book-menu:last-child .book-submenu {left:auto;right:0}
+.mast nav .book-submenu a {color:#162d55;padding:11px 14px;border:0;border-radius:7px;background:white}
+.mast nav .book-submenu a:is(:hover,:focus-visible,[aria-current]) {background:#edf2fb;color:#102652}
+@media (max-width: 900px) {
+    .workspace .mast nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+    .book-menu {display:block}
+    .book-menu summary {justify-content:center;padding:0 4px}
+    .book-menu:nth-child(3n) .book-submenu {left:auto;right:0}
+}
+@media (max-width: 620px) {
+    .workspace .mast nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .book-menu:nth-child(odd) .book-submenu {left:0;right:auto}
+    .book-menu:nth-child(even) .book-submenu {left:auto;right:0}
+    .book-submenu {min-width:0;width:min(235px,82vw);box-sizing:border-box}
+    .mast nav .book-submenu a {white-space:normal}
+}

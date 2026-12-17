@@ -1,0 +1,50 @@
+@model List<QuanLySachWeb.Controllers.DongGio>
+@{ ViewData["Title"] = "Giỏ hàng"; }
+<header class="page-heading"><h1>Giỏ hàng</h1><a asp-controller="Sach" asp-action="Index">Chọn thêm sách</a></header>
+@if (TempData["LoiGio"] is string loi) { <p class="notice">@loi</p> }
+<div asp-validation-summary="All"></div>
+@if (Model.Count == 0) { <p class="empty-state">Giỏ hàng đang trống.</p> }
+else
+{
+    var quanLy = User.IsInRole("NhanVien") || User.IsInRole("ChuCuaHang");
+    <label class="pick-book"><input type="checkbox" id="all-books" /> Chọn tất cả</label>
+    @foreach (var row in Model)
+    {
+        var invalid = row.Sach == null || row.SoLuong > row.Sach.SoLuongTon;
+        <section class="panel invoice">
+            <label class="pick-book">
+                <input form="checkout" type="checkbox" name="chon" value="@row.MaSach" disabled="@invalid"
+                       data-count="@row.SoLuong" data-price="@((row.Sach?.GiaBan ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture))" />
+                <span>@(row.Sach?.TenSach ?? row.MaSach)</span>
+                <strong>@((row.SoLuong * (row.Sach?.GiaBan ?? 0)).ToString("N0")) đ</strong>
+            </label>
+            @if (invalid) { <p class="text-danger">Không đủ hàng. Vui lòng cập nhật số lượng hoặc xóa sách.</p> }
+            <p>@(row.Sach == null ? "Sách đã ngừng bán" : $"{row.Sach.GiaBan:N0} đ mỗi cuốn · Tồn {row.Sach.SoLuongTon}")</p>
+            <div class="actions">
+                <form asp-action="CapNhat" method="post" class="actions">
+                    <input type="hidden" name="maSach" value="@row.MaSach"/>
+                    <input type="number" aria-label="Số lượng" min="1" max="100" name="soLuong" value="@row.SoLuong" required/>
+                    <button class="btn btn-outline">Cập nhật</button>
+                </form>
+                <form asp-action="CapNhat" method="post">
+                    <input type="hidden" name="maSach" value="@row.MaSach"/>
+                    <input type="hidden" name="soLuong" value="0"/>
+                    <button class="btn btn-outline">Xóa</button>
+                </form>
+            </div>
+        </section>
+    }
+    <form id="checkout" class="panel cart-summary" method="@(quanLy ? "post" : "get")"
+          asp-action="@(quanLy ? "DatHang" : "ThanhToan")" asp-antiforgery="@quanLy">
+        @if (quanLy)
+        {
+            <label>Họ tên khách hàng <input name="HoTen" maxlength="100" required/></label>
+            <label>Số điện thoại <input name="SoDienThoai" type="tel" maxlength="20" required/></label>
+        }
+        <div class="actions">
+            <strong id="picked-total" aria-live="polite">Chưa chọn sách</strong>
+            <button class="btn btn-primary" type="submit">@(quanLy ? "Lập hóa đơn" : User.IsInRole("KhachHang") ? "Thanh toán" : "Đăng nhập để thanh toán")</button>
+        </div>
+    </form>
+    <script src="~/js/cart-selection.js" asp-append-version="true" defer></script>
+}

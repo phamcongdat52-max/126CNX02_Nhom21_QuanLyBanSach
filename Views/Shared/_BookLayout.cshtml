@@ -1,0 +1,131 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var isOwner = User.IsInRole("ChuCuaHang");
+    var isStaff = User.IsInRole("NhanVien");
+    var buyer = User.IsInRole("KhachHang");
+    var title = ViewData["Title"]?.ToString() ?? "Quản lý sách";
+    var menus = new Dictionary<string, List<(string Label, string Controller, string Action)>>();
+    if (isOwner || isStaff)
+    {
+        menus["Quản lý sách"] = new()
+        {
+            ("Danh sách sách", "QuanTriSach", "Index"),
+            ("Thêm sách", "QuanTriSach", "Create"),
+            ("Tra cứu sách", "Sach", "Index")
+        };
+        menus["Khách hàng"] = new()
+        {
+            ("Danh sách khách hàng", "KhachHang", "Index"),
+            ("Thêm khách hàng", "KhachHang", "Create")
+        };
+        if (isOwner)
+        {
+            menus["Nhân viên"] = new()
+            {
+                ("Danh sách nhân viên", "NhanVien", "Index"),
+                ("Thêm nhân viên", "NhanVien", "Create")
+            };
+            menus["Tài khoản"] = new()
+            {
+                ("Danh sách tài khoản", "QuanLy", "TaiKhoan"),
+                ("Cấp tài khoản", "TaiKhoan", "Cap")
+            };
+        }
+        menus["Phiếu nhập"] = new() { ("Danh sách phiếu nhập", "QuanLy", "PhieuNhap") };
+        menus["Phiếu nhập"].Add(("Lập phiếu nhập", "NhapKho", "Index"));
+        menus["Hóa đơn"] = new() { ("Danh sách hóa đơn", "QuanLy", "HoaDon") };
+        if (isStaff)
+        {
+            menus["Hóa đơn"].Add(("Lập hóa đơn từ giỏ hàng", "GioHang", "Index"));
+            menus["Hóa đơn"].Add(("Thanh toán", "BanSach", "ThanhToan"));
+        }
+    }
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title | Nhà Sách</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="~/css/library.css" asp-append-version="true" />
+    <script src="~/js/management.js" asp-append-version="true" defer></script>
+</head>
+<body class="app-shell @(signedIn && !buyer ? "workspace" : "storefront") @(controller == "TaiKhoan" && action == "DangNhap" ? "login-page" : "")">
+    <a class="skip-link" href="#main">Đến nội dung chính</a>
+    <header class="mast"><div class="bar">
+        <a class="brand" asp-controller="@(signedIn && !buyer ? "QuanTriSach" : "Sach")" asp-action="Index">
+            <i aria-hidden="true"></i>Nhà Sách</a>
+        <nav aria-label="Điều hướng chính">
+            @foreach (var menu in menus)
+            {
+                var selected = menu.Value.Any(link => controller == link.Controller &&
+                    (action == link.Action || link.Action == "Index"));
+                <details class="book-menu @(selected ? "selected" : "")" name="book-navigation">
+                    <summary>@menu.Key</summary>
+                    <div class="book-submenu">
+                        @foreach (var link in menu.Value)
+                        {
+                            <a asp-controller="@link.Controller" asp-action="@link.Action"
+                               aria-current="@(controller == link.Controller && action == link.Action ? "page" : null)">@link.Label</a>
+                        }
+                    </div>
+                </details>
+            }
+            @if (!signedIn || buyer)
+            {
+                <a asp-controller="Sach" asp-action="Index" aria-current="@(controller == "Sach" ? "page" : null)">Danh mục</a>
+                <a asp-controller="GioHang" asp-action="Index" aria-current="@(controller == "GioHang" ? "page" : null)">Giỏ hàng</a>
+                @if (buyer) { <a asp-controller="NguoiMua" asp-action="DonHang">Đơn của tôi</a> }
+                else { <a asp-controller="NguoiMua" asp-action="DangKy">Đăng ký</a> }
+            }
+        </nav>
+        @if (signedIn)
+        {
+            <form class="user" asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                <span class="av" aria-hidden="true">@User.Identity?.Name?.FirstOrDefault().ToString().ToUpper()</span>
+                <span class="identity">@User.Identity?.Name<small>@(buyer ? "Khách hàng" : isOwner ? "Chủ cửa hàng" : "Nhân viên")</small></span>
+                <button class="out" type="submit">Đăng xuất</button>
+            </form>
+        }
+        else
+        {
+            <a class="out" asp-controller="NguoiMua" asp-action="DangNhap">Đăng nhập</a>
+        }
+    </div></header>
+    <main class="site-width page-content" id="main">
+        @if (TempData["LoiDongBoXml"] is string loiDongBo)
+        {
+            <p class="notice text-danger" role="alert">@loiDongBo</p>
+        }
+        @RenderBody()
+    </main>
+
+    <div aria-hidden="true">
+        <div class="shelf">
+            @{ var colors = new[] { "#e0b43c", "#f0d27a", "#b9892b", "#8a6a3b", "#c7a85a", "#6f4b3a", "#5f7d4e", "#e8c97e" };
+               var random = new Random(7); }
+            @for (int i = 0; i < 72; i++)
+            {
+                <span style="width:@(random.Next(14,31))px;height:@(random.Next(48,93))px;background:@colors[random.Next(colors.Length)]"></span>
+            }
+        </div>
+        <div class="plank"></div>
+    </div>
+    <footer class="site-footer">
+        <div class="foot">
+            <a asp-controller="@(signedIn && !buyer ? "QuanTriSach" : "Sach")" asp-action="Index">Nhà Sách</a>
+            @if (!signedIn) { <a asp-controller="TaiKhoan" asp-action="DangNhap">Đăng nhập quản lý</a> }
+            <a asp-controller="Home" asp-action="Privacy">Quyền riêng tư</a>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+

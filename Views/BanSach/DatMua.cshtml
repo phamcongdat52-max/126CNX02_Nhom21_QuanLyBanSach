@@ -1,0 +1,32 @@
+@model QuanLySachWeb.Controllers.DatMuaForm
+@{ ViewData["Title"] = "Đặt mua sách"; }
+
+<header class="page-heading">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>Mã sách @Model.MaSach. Thanh toán tại cửa hàng.</p>
+    </div>
+</header>
+
+<form class="panel form-panel" asp-controller="BanSach" asp-action="DatMua" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <input asp-for="MaSach" type="hidden" />
+    <div class="form-grid">
+        <label class="field">Họ tên
+            <input asp-for="HoTen" autocomplete="name" />
+            <span asp-validation-for="HoTen" class="text-danger"></span>
+        </label>
+        <label class="field">Số điện thoại
+            <input asp-for="SoDienThoai" type="tel" autocomplete="tel" />
+            <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+        </label>
+        <label class="field">Số lượng
+            <input asp-for="SoLuong" min="1" max="100" />
+            <span asp-validation-for="SoLuong" class="text-danger"></span>
+        </label>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Gửi yêu cầu đặt mua</button>
+        <a class="btn btn-outline" asp-controller="Sach" asp-action="Index">Về danh mục</a>
+    </div>
+</form>

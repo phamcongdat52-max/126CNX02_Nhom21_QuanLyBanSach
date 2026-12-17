@@ -1,0 +1,16 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="DuLieu">
+    <xs:complexType><xs:sequence>
+      <xs:element name="PhieuNhapSach" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType><xs:sequence>
+          <xs:element name="MaPhieuNhap" type="xs:string"/>
+          <xs:element name="MaNhanVien" type="xs:string"/>
+          <xs:element name="MaSach" type="xs:string"/>
+          <xs:element name="SoLuongNhap" type="xs:positiveInteger"/>
+          <xs:element name="GiaNhap" type="xs:decimal"/>
+          <xs:element name="NgayNhap" type="xs:date"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+</xs:schema>

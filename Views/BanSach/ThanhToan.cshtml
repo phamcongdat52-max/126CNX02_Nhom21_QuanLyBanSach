@@ -1,0 +1,26 @@
+@{ ViewData["Title"] = "Xác nhận thanh toán"; }
+
+<header class="page-heading">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+        <p>Nhập mã hóa đơn sau khi đã nhận thanh toán tại cửa hàng.</p>
+    </div>
+</header>
+
+@if (TempData["ThongBao"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
+
+<form class="panel form-panel" asp-controller="BanSach" asp-action="ThanhToan" method="post">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="form-grid">
+        <label class="field">Mã hóa đơn
+            <input name="maHoaDon" value="@(Context.Request.Query["maHoaDon"].ToString())" required />
+        </label>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-primary">Xác nhận đã thu tiền</button>
+        <a class="btn btn-outline" asp-controller="Sach" asp-action="Index">Về danh mục</a>
+    </div>
+</form>

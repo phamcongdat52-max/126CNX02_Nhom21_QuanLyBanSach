@@ -1,0 +1,46 @@
+@model List<QuanLySachWeb.Controllers.DongBan>
+@{ ViewData["Title"] = "Danh sách hóa đơn"; }
+<header class="page-heading"><h1>Danh sách hóa đơn</h1>
+<a class="btn btn-primary" asp-controller="Sach" asp-action="Index">Lập hóa đơn</a></header>
+<form method="get" class="actions filter">
+    <input name="q" value="@ViewBag.Q" aria-label="Tìm hóa đơn" placeholder="Mã đơn, khách, sách" />
+    <select name="trangThai" aria-label="Trạng thái">
+        <option value="">Tất cả trạng thái</option>
+        <option value="Cho" selected="@(ViewBag.TrangThai == "Cho")">Chờ thanh toán</option>
+        <option value="DaThanhToan" selected="@(ViewBag.TrangThai == "DaThanhToan")">Đã thanh toán</option>
+    </select>
+    <button class="btn btn-primary">Tìm kiếm</button>
+    <a asp-action="HoaDon">Xem tất cả</a>
+</form>
+@if (Model.Count == 0) { <p class="empty-state">Không có hóa đơn phù hợp.</p> }
+@foreach (var group in Model.GroupBy(x => x.HoaDon.MaHoaDon))
+{
+    var first = group.First();
+    var hd = first.HoaDon;
+    <section class="panel invoice">
+        <h2>@hd.MaHoaDon</h2>
+        <p>@hd.NgayLap.ToString("dd/MM/yyyy HH:mm") · @first.Khach.HoTen (@hd.MaKhachHang) · @first.Khach.SoDienThoai</p>
+        <div class="table-responsive"><table class="table">
+            <thead><tr><th>Mã sách</th><th>Tên sách</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>
+            <tbody>
+            @foreach (var row in group)
+            {
+                <tr><td>@row.ChiTiet.MaSach</td><td>@row.TenSach</td><td>@row.ChiTiet.SoLuongMua</td>
+                <td>@row.ChiTiet.DonGia.ToString("N0")</td><td>@row.ChiTiet.ThanhTien.ToString("N0") đ</td></tr>
+            }
+            </tbody>
+        </table></div>
+        <div class="actions">
+            <strong>Tổng cộng @group.Sum(x => x.ChiTiet.ThanhTien).ToString("N0") đ</strong>
+            @if (hd.TrangThai == "Cho")
+            {
+                <span>Chờ thanh toán</span>
+                @if (User.IsInRole("NhanVien"))
+                {
+                    <a class="btn btn-primary" asp-controller="BanSach" asp-action="ThanhToan" asp-route-maHoaDon="@hd.MaHoaDon">Thanh toán</a>
+                }
+            }
+            else { <span>Đã thanh toán · Nhân viên @hd.MaNhanVien</span> }
+        </div>
+    </section>
+}

@@ -1,0 +1,12 @@
+@model QuanLySachWeb.Models.Sach
+@{ ViewData["Title"] = "Xóa sách"; }
+
+<header class="page-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="panel form-panel" asp-action="Delete" asp-route-id="@Model.MaSach" method="post">
+    <p>Xác nhận xóa sách có mã <strong>@Model.MaSach</strong>.</p>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a class="btn btn-outline" asp-action="Index">Hủy</a>
+    </div>
+</form>

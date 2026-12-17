@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DuLieu>
+  <TaiKhoan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <TenTaiKhoan>chucuahang</TenTaiKhoan>
+    <QuyenHan>ChuCuaHang</QuyenHan>
+  </TaiKhoan>
+  <TaiKhoan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <TenTaiKhoan>khach1</TenTaiKhoan>
+    <QuyenHan>KhachHang</QuyenHan>
+    <MaKhachHang>KH001</MaKhachHang>
+  </TaiKhoan>
+  <TaiKhoan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <TenTaiKhoan>khach2</TenTaiKhoan>
+    <QuyenHan>KhachHang</QuyenHan>
+    <MaKhachHang>KH002</MaKhachHang>
+  </TaiKhoan>
+  <TaiKhoan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <TenTaiKhoan>nhanvien1</TenTaiKhoan>
+    <QuyenHan>NhanVien</QuyenHan>
+    <MaNhanVien>NV001</MaNhanVien>
+  </TaiKhoan>
+  <TaiKhoan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <TenTaiKhoan>nhanvien2</TenTaiKhoan>
+    <QuyenHan>NhanVien</QuyenHan>
+    <MaNhanVien>NV002</MaNhanVien>
+  </TaiKhoan>
+  <TaiKhoan xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <TenTaiKhoan>thuykieu</TenTaiKhoan>
+    <QuyenHan>NhanVien</QuyenHan>
+    <MaNhanVien>NV003</MaNhanVien>
+  </TaiKhoan>
+</DuLieu>

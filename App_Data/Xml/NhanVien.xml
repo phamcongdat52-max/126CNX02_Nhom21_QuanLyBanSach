@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DuLieu>
+  <NhanVien xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaNhanVien>NV001</MaNhanVien>
+    <HoTen>Nhân viên 1</HoTen>
+    <VaiTro>Bán hàng</VaiTro>
+    <DiaChi>abc</DiaChi>
+    <SoDienThoai>0111111111</SoDienThoai>
+  </NhanVien>
+  <NhanVien xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaNhanVien>NV002</MaNhanVien>
+    <HoTen>Nhân Viên 2</HoTen>
+    <VaiTro>Thủ kho</VaiTro>
+    <DiaChi>Hội An</DiaChi>
+    <SoDienThoai>0222222222</SoDienThoai>
+  </NhanVien>
+  <NhanVien xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaNhanVien>NV003</MaNhanVien>
+    <HoTen>Nguyễn Thúy Kiều</HoTen>
+    <VaiTro>Bán hàng</VaiTro>
+    <DiaChi>Đà nẵng</DiaChi>
+    <SoDienThoai>0123456789</SoDienThoai>
+  </NhanVien>
+</DuLieu>

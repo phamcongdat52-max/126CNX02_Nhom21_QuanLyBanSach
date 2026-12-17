@@ -1,0 +1,28 @@
+@model QuanLySachWeb.Models.Sach
+@{ ViewData["Title"] = "Chi tiết sách"; }
+
+<header class="page-heading"><h1>@ViewData["Title"]</h1></header>
+<section class="panel form-panel">
+<dl class="detail-list">
+    <dt>Mã sách</dt>
+    <dd>@Model.MaSach</dd>
+    <dt>Tên sách</dt>
+    <dd>@Model.TenSach</dd>
+    <dt>Tác giả</dt>
+    <dd>@Model.TacGia</dd>
+    <dt>Thể loại</dt>
+    <dd>@Model.TheLoai</dd>
+    <dt>Nhà xuất bản</dt>
+    <dd>@Model.NhaXuatBan</dd>
+    <dt>Giá nhập</dt>
+    <dd>@Model.GiaNhap</dd>
+    <dt>Giá bán</dt>
+    <dd>@Model.GiaBan</dd>
+    <dt>Tồn kho</dt>
+    <dd>@Model.SoLuongTon</dd>
+</dl>
+<div class="actions">
+<a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.MaSach">Sửa</a>
+<a class="btn btn-outline" asp-action="Index">Quay lại</a>
+</div>
+</section>

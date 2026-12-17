@@ -1,0 +1,25 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="Gia">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="9999999999999999.99"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DuLieu">
+    <xs:complexType><xs:sequence>
+      <xs:element name="Sach" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType><xs:sequence>
+          <xs:element name="MaSach" type="xs:string"/>
+          <xs:element name="TenSach" type="xs:string"/>
+          <xs:element name="TacGia" type="xs:string"/>
+          <xs:element name="TheLoai" type="xs:string"/>
+          <xs:element name="NhaXuatBan" type="xs:string" minOccurs="0"/>
+          <xs:element name="GiaNhap" type="Gia"/>
+          <xs:element name="GiaBan" type="Gia"/>
+          <xs:element name="SoLuongTon" type="xs:nonNegativeInteger"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+    </xs:sequence></xs:complexType>
+  </xs:element>
+</xs:schema>

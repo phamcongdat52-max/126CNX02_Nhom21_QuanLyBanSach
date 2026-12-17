@@ -1,0 +1,12 @@
+@model QuanLySachWeb.Models.KhachHang
+@{ ViewData["Title"] = "Xóa khách hàng"; }
+
+<header class="page-heading"><h1>@ViewData["Title"]</h1></header>
+<form class="panel form-panel" asp-action="Delete" asp-route-id="@Model.MaKhachHang" method="post">
+    <p>Xác nhận xóa khách hàng có mã <strong>@Model.MaKhachHang</strong>.</p>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a class="btn btn-outline" asp-action="Index">Hủy</a>
+    </div>
+</form>

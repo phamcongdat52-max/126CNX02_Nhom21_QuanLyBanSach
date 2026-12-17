@@ -1,0 +1,12 @@
+@model DangKyKhach
+@{ ViewData["Title"] = "Đăng ký"; }
+<form class="panel form-panel" style="max-width:540px;margin:24px auto" asp-action="DangKy" method="post">
+    <h1>Tạo tài khoản</h1>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label class="field">Họ và tên<input asp-for="HoTen" autocomplete="name" required /></label>
+    <label class="field">Số điện thoại<input asp-for="SoDienThoai" type="tel" autocomplete="tel" placeholder="10 chữ số, bắt đầu bằng 0" required /></label>
+    <label class="field">Tên đăng nhập<input asp-for="TenDangNhap" autocomplete="username" placeholder="3–40 ký tự, không dấu" required /></label>
+    <label class="field">Mật khẩu<input asp-for="MatKhau" type="password" autocomplete="new-password" minlength="8" placeholder="Ít nhất 8 ký tự" required /></label>
+    <label class="field">Nhập lại mật khẩu<input asp-for="XacNhan" type="password" autocomplete="new-password" required /></label>
+    <div class="actions"><button class="btn btn-primary">Đăng ký</button><a asp-action="DangNhap">Đã có tài khoản? Đăng nhập</a></div>
+</form>

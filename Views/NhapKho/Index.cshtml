@@ -1,0 +1,61 @@
+@model QuanLySachWeb.Controllers.NhapKhoForm
+@{ ViewData["Title"] = "Lập phiếu nhập"; }
+
+<header class="page-heading">
+    <div>
+        <h1>@ViewData["Title"]</h1>
+    </div>
+</header>
+
+@if (TempData["ThongBao"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
+
+<form class="panel form-panel" asp-controller="NhapKho" asp-action="Index" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="form-grid">
+        @if (Model.DanhSachNhanVien != null)
+        {
+            <label class="field">Nhân viên phụ trách
+                <select asp-for="MaNhanVien" required>
+                    <option value="">Chọn nhân viên</option>
+                    @foreach (var nv in Model.DanhSachNhanVien)
+                    {
+                        <option value="@nv.MaNhanVien">@nv.MaNhanVien — @nv.HoTen · @(nv.VaiTro ?? "Chưa phân công")</option>
+                    }
+                </select>
+            </label>
+            @if (Model.DanhSachNhanVien.Count == 0)
+            {
+                <a asp-controller="NhanVien" asp-action="Create">Thêm nhân viên trước khi lập phiếu</a>
+            }
+        }
+        @if (Model.DanhSachSach.Count == 0)
+        {
+            <a asp-controller="QuanTriSach" asp-action="Create">Thêm sách trước khi nhập kho</a>
+        }
+        <label class="field">Sách nhập kho
+            <select asp-for="MaSach" required>
+                <option value="">Chọn sách</option>
+                @foreach (var sach in Model.DanhSachSach)
+                {
+                    <option value="@sach.MaSach">@sach.MaSach — @sach.TenSach (tồn @sach.SoLuongTon)</option>
+                }
+            </select>
+            <span asp-validation-for="MaSach" class="text-danger"></span>
+        </label>
+        <label class="field">Số lượng nhập
+            <input asp-for="SoLuong" min="1" max="100000" />
+            <span asp-validation-for="SoLuong" class="text-danger"></span>
+        </label>
+        <label class="field">Giá nhập (đ)
+            <input asp-for="GiaNhap" type="number" min="0" step="0.01" />
+            <span asp-validation-for="GiaNhap" class="text-danger"></span>
+        </label>
+    </div>
+    <div class="actions">
+        <button type="submit" class="btn btn-primary" disabled="@(Model.DanhSachSach.Count == 0 || Model.DanhSachNhanVien?.Count == 0)">Lưu phiếu nhập</button>
+        <a class="btn btn-outline" asp-controller="QuanLy" asp-action="PhieuNhap">Về sổ nhập kho</a>
+    </div>
+</form>
