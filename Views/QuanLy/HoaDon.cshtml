@@ -1,7 +1,20 @@
 @model List<QuanLySachWeb.Controllers.DongBan>
 @{ ViewData["Title"] = "Danh sách hóa đơn"; }
 <header class="page-heading"><h1>Danh sách hóa đơn</h1>
-<a class="btn btn-primary" asp-controller="Sach" asp-action="Index">Lập hóa đơn</a></header>
+<div class="actions">
+    @if (User.IsInRole("ChuCuaHang"))
+    {
+        <a class="btn btn-outline" asp-controller="XmlSach" asp-action="Index" asp-route-bang="HoaDonBanSach" asp-fragment="nap-xml">Nạp XML</a>
+        <a class="btn btn-outline" asp-controller="XmlSach" asp-action="XuatBang" asp-route-bang="HoaDonBanSach">Xuất XML</a>
+        <a class="btn btn-outline" asp-controller="XmlSach" asp-action="Index" asp-route-bang="ChiTietHoaDon" asp-fragment="nap-xml">Nạp chi tiết XML</a>
+        <a class="btn btn-outline" asp-controller="XmlSach" asp-action="XuatBang" asp-route-bang="ChiTietHoaDon">Xuất chi tiết XML</a>
+    }
+    <a class="btn btn-primary" asp-controller="Sach" asp-action="Index">Lập hóa đơn</a>
+</div></header>
+@if (TempData["ThongBao"] is string message)
+{
+    <p class="notice" role="status">@message</p>
+}
 <form method="get" class="actions filter">
     <input name="q" value="@ViewBag.Q" aria-label="Tìm hóa đơn" placeholder="Mã đơn, khách, sách" />
     <select name="trangThai" aria-label="Trạng thái">
@@ -18,7 +31,12 @@
     var first = group.First();
     var hd = first.HoaDon;
     <section class="panel invoice">
-        <h2>@hd.MaHoaDon</h2>
+        <header class="page-heading">
+            <h2>@hd.MaHoaDon</h2>
+            <span class="invoice-status @(hd.TrangThai == "Cho" ? "invoice-pending" : "invoice-paid")">
+                @(hd.TrangThai == "Cho" ? "Chờ thanh toán" : "Đã thanh toán")
+            </span>
+        </header>
         <p>@hd.NgayLap.ToString("dd/MM/yyyy HH:mm") · @first.Khach.HoTen (@hd.MaKhachHang) · @first.Khach.SoDienThoai</p>
         <div class="table-responsive"><table class="table">
             <thead><tr><th>Mã sách</th><th>Tên sách</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>
@@ -34,13 +52,12 @@
             <strong>Tổng cộng @group.Sum(x => x.ChiTiet.ThanhTien).ToString("N0") đ</strong>
             @if (hd.TrangThai == "Cho")
             {
-                <span>Chờ thanh toán</span>
-                @if (User.IsInRole("NhanVien"))
+                @if (User.IsInRole("NhanVien") || User.IsInRole("ChuCuaHang"))
                 {
-                    <a class="btn btn-primary" asp-controller="BanSach" asp-action="ThanhToan" asp-route-maHoaDon="@hd.MaHoaDon">Thanh toán</a>
+                    <a class="btn btn-primary" asp-controller="BanSach" asp-action="ThanhToan" asp-route-maHoaDon="@hd.MaHoaDon">Xác nhận thanh toán</a>
                 }
             }
-            else { <span>Đã thanh toán · Nhân viên @hd.MaNhanVien</span> }
+            else { <span>Nhân viên phụ trách: @hd.MaNhanVien</span> }
         </div>
     </section>
 }

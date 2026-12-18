@@ -10,12 +10,14 @@
         ("HoaDonBanSach", "Hóa đơn bán sách"),
         ("ChiTietHoaDon", "Chi tiết hóa đơn")
     };
+    string bangChon = ViewBag.Bang as string ?? "Sach";
+    string tenBang = cacBang.First(b => b.TenBang == bangChon).TenHienThi;
 }
 
 <header class="page-heading">
     <div>
         <h1>@ViewData["Title"]</h1>
-        <p>Xuất dữ liệu của 7 bảng và xem kết quả bằng XSLT.</p>
+        <p>Nạp, xuất dữ liệu của 7 bảng và xem kết quả bằng XSLT.</p>
     </div>
     <div class="actions">
         <a class="btn btn-primary" asp-action="XuatTatCa">Xuất tất cả XML (.zip)</a>
@@ -43,6 +45,7 @@
                     <td><code>@(bang.TenBang).xml</code></td>
                     <td>
                         <div class="actions">
+                            <a class="btn btn-outline" asp-action="Index" asp-route-bang="@bang.TenBang" asp-fragment="nap-xml">Nạp XML</a>
                             <a class="btn btn-outline" asp-action="XuatBang" asp-route-bang="@bang.TenBang">Tải XML</a>
                             <a class="btn btn-outline" asp-action="XemBang" asp-route-bang="@bang.TenBang">Xem XSLT</a>
                         </div>
@@ -53,12 +56,49 @@
         </table>
     </div>
 </section>
-<form class="panel form-panel" asp-action="Nhap" method="post" enctype="multipart/form-data">
-    <h2>Nhập danh mục sách</h2>
-    <p>Nhập file Sach.xml để thêm hoặc cập nhật thông tin sách. Số lượng tồn kho được quản lý qua nhập kho và bán sách.</p>
+<form id="nap-xml" class="panel form-panel" asp-action="Nhap" method="post" enctype="multipart/form-data">
+    <h2>Nạp XML - @tenBang</h2>
+    <input type="hidden" name="bang" value="@bangChon" />
+    @switch (bangChon)
+    {
+        case "Sach":
+            <p>Thêm hoặc cập nhật sách. Sách mới có tồn kho bằng 0; tồn hiện tại không bị ghi đè.</p>
+            break;
+        case "NhanVien":
+        case "KhachHang":
+            <p>Thêm bản ghi mới hoặc cập nhật thông tin theo mã đã có.</p>
+            break;
+        case "TaiKhoan":
+            <p>Tài khoản đã có được giữ nguyên quyền, liên kết và mật khẩu. Chỉ tạo mới tài khoản nhân viên hoặc khách hàng.</p>
+            break;
+        case "PhieuNhapSach":
+            <p>Nạp phiếu mới và tự cộng tồn kho. Phiếu trùng nội dung được bỏ qua; nếu khác nội dung, hãy sửa phiếu trong sổ nhập kho.</p>
+            break;
+        case "HoaDonBanSach":
+            <p>Khi nạp hóa đơn mới, chọn cả tệp hóa đơn và tệp chi tiết. Hệ thống trừ tồn kho theo chi tiết và không trừ lại các dòng đã có.</p>
+            break;
+        case "ChiTietHoaDon":
+            <p>Thêm chi tiết mới cho hóa đơn đang chờ thanh toán, đồng thời trừ tồn kho. Chi tiết đã tồn tại được bỏ qua nếu trùng nội dung.</p>
+            break;
+    }
     <label class="field">
-        Tệp XML tối đa 1 MB
+        Tệp @bangChon XML (tối đa 1 MB)
         <input type="file" name="tep" accept=".xml,application/xml,text/xml" required />
     </label>
-    <button class="btn btn-primary" type="submit">Kiểm tra và nhập</button>
+    @if (bangChon == "HoaDonBanSach")
+    {
+        <label class="field">
+            Tệp chi tiết hóa đơn XML (bắt buộc nếu có hóa đơn mới; tối đa 1 MB)
+            <input type="file" name="tepChiTiet" accept=".xml,application/xml,text/xml" />
+        </label>
+    }
+    @if (bangChon == "TaiKhoan")
+    {
+        <label class="field">
+            Mật khẩu ban đầu (chỉ khi tạo tài khoản mới)
+            <input type="password" name="matKhauMoi" minlength="12" maxlength="255" autocomplete="new-password" />
+        </label>
+        <p>Nếu nạp nhiều tài khoản mới, mật khẩu ban đầu này được dùng cho các tài khoản đó. Tệp XML không chứa mật khẩu.</p>
+    }
+    <button class="btn btn-primary" type="submit">Kiểm tra và nạp</button>
 </form>

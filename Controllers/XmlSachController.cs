@@ -16,7 +16,12 @@ public class XmlSachController(
     QuanLySachContext db, IWebHostEnvironment env) : Controller
 {
     [HttpGet]
-    public IActionResult Index() => View();
+    public IActionResult Index(string bang = "Sach")
+    {
+        if (!TaoXML.CacBang.Contains(bang)) return NotFound();
+        ViewBag.Bang = bang;
+        return View();
+    }
 
     [HttpGet]
     public Task<IActionResult> Xuat()
@@ -89,36 +94,27 @@ public class XmlSachController(
         return File(output.ToArray(), "text/html; charset=utf-8");
     }
 
-    [HttpPost, RequestSizeLimit(1_100_000)]
-    public async Task<IActionResult> Nhap(IFormFile? tep)
+    [HttpPost, RequestSizeLimit(2_200_000)]
+    public async Task<IActionResult> Nhap(IFormFile? tep, string bang = "Sach",
+        IFormFile? tepChiTiet = null, string? matKhauMoi = null)
     {
-        if (tep is null || tep.Length == 0 || tep.Length > 1_000_000)
-        {
-            ModelState.AddModelError("", "Chọn tệp XML từ 1 byte đến 1 MB.");
-            return View("Index");
-        }
+        if (!TaoXML.CacBang.Contains(bang))
+            return NotFound();
 
-        XDocument xml;
+        ViewBag.Bang = bang;
+        int soDong;
         try
         {
-            var schemas = new XmlSchemaSet { XmlResolver = null };
-            var settings = new XmlReaderSettings
-            {
-                DtdProcessing = DtdProcessing.Prohibit,
-                XmlResolver = null,
-                MaxCharactersInDocument = 1_000_000
-            };
-
-            using var stream = tep.OpenReadStream();
-            using var reader = XmlReader.Create(stream, settings);
-            xml = XDocument.Load(reader);
-            // Chấp nhận cả file Sach.xml đầy đủ và danh mục XML cũ.
-            schemas.Add(null, DuongDan(xml.Root?.Name == "DuLieu" ? "Bang/Sach.xsd" : "Sach.xsd"));
-            xml.Validate(schemas, (_, error) =>
-            {
-                if (error.Severity == XmlSeverityType.Error)
-                    throw new XmlSchemaValidationException(error.Message);
-            });
+            XDocument xml = DocFileNhap(tep, bang);
+            XDocument? chiTiet = null;
+            if (bang == "HoaDonBanSach" && tepChiTiet != null && tepChiTiet.Length > 0)
+                chiTiet = DocFileNhap(tepChiTiet, "ChiTietHoaDon");
+            soDong = await NapXML.Nap(db, bang, xml, chiTiet, matKhauMoi);
+        }
+        catch (InvalidDataException ex)
+        {
+            ModelState.AddModelError("", ex.Message);
+            return View("Index");
         }
         catch (XmlException)
         {
@@ -127,69 +123,52 @@ public class XmlSachController(
         }
         catch (XmlSchemaException ex)
         {
-            ModelState.AddModelError("", $"Tệp không đạt XSD: {ex.Message}");
+            ModelState.AddModelError("", "Tệp không đạt XSD: " + ex.Message);
+            return View("Index");
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or FormatException or OverflowException)
+        {
+            ModelState.AddModelError("", "Không đọc được dữ liệu hoặc giá trị vượt giới hạn cho phép.");
+            return View("Index");
+        }
+        catch (Exception ex) when (ex is DbUpdateException or Microsoft.Data.SqlClient.SqlException)
+        {
+            ModelState.AddModelError("", "Không thể nạp dữ liệu. Kiểm tra mã trùng, quan hệ và kết nối SQL Server. Chưa lưu thay đổi.");
             return View("Index");
         }
 
-        var rows = xml.Root!.Elements("Sach").Select(node => new Sach
-        {
-            MaSach = ((string?)node.Attribute("MaSach") ?? (string?)node.Element("MaSach") ?? "").Trim(),
-            TenSach = ((string)node.Element("TenSach")!).Trim(),
-            TacGia = ((string)node.Element("TacGia")!).Trim(),
-            TheLoai = ((string)node.Element("TheLoai")!).Trim(),
-            NhaXuatBan = ((string?)node.Element("NhaXuatBan"))?.Trim(),
-            GiaNhap = (decimal)node.Element("GiaNhap")!,
-            GiaBan = (decimal)node.Element("GiaBan")!
-        }).ToList();
-
-        foreach (var row in rows)
-        {
-            if (row.MaSach.Length is < 1 or > 20 ||
-                row.MaSach.Any(c => !char.IsAsciiLetterOrDigit(c) && c != '-') ||
-                row.TenSach.Length is < 1 or > 255 ||
-                row.TacGia.Length is < 1 or > 150 ||
-                row.TheLoai.Length is < 1 or > 100 ||
-                row.NhaXuatBan?.Length > 150)
-            {
-                ModelState.AddModelError("", "Có sách sai mã hoặc độ dài dữ liệu.");
-                return View("Index");
-            }
-        }
-
-        if (rows.Select(x => x.MaSach)
-                .Distinct(StringComparer.OrdinalIgnoreCase).Count() != rows.Count)
-        {
-            ModelState.AddModelError("", "Mã sách bị trùng sau khi chuẩn hóa.");
-            return View("Index");
-        }
-
-        await using var tx = await db.Database.BeginTransactionAsync();
-        foreach (var row in rows)
-        {
-            var current = await db.Set<Sach>().FindAsync(row.MaSach);
-            if (current is null)
-            {
-                 row.SoLuongTon = 0;
-                 db.Add(row);
-            }
-            else
-            {
-                 current.TenSach = row.TenSach;
-                 current.TacGia = row.TacGia;
-                 current.TheLoai = row.TheLoai;
-                 current.NhaXuatBan = row.NhaXuatBan;
-                 current.GiaNhap = row.GiaNhap;
-                 current.GiaBan = row.GiaBan;
-            }
-        }
-        await db.SaveChangesAsync();
-        await tx.CommitAsync();
         if (!await TaoXML.DongBoSauKhiLuu(db))
-            TempData["LoiDongBoXml"] = "Đã lưu dữ liệu SQL Server nhưng chưa cập nhật được XML. Hãy xuất lại XML.";
-        TempData["ThongBao"] = $"Đã đồng bộ {rows.Count} đầu sách.";
-        return RedirectToAction(nameof(Index));
+            TempData["LoiDongBoXml"] = "Đã lưu SQL Server nhưng chưa cập nhật được XML. Hãy xuất lại XML.";
+        TempData["ThongBao"] = soDong == 0
+            ? "Tệp hợp lệ. Các bản ghi đã tồn tại, không phát sinh thay đổi."
+            : $"Đã nạp XML thành công ({bang}): {soDong} thao tác thêm hoặc cập nhật.";
+        return RedirectToAction(nameof(Index), new { bang });
     }
 
+    // Đọc và kiểm tra tệp bằng XSD tương ứng trước khi cập nhật dữ liệu.
+    private XDocument DocFileNhap(IFormFile? tep, string bang)
+    {
+        if (tep == null || tep.Length == 0 || tep.Length > 1_000_000)
+            throw new InvalidDataException("Chọn tệp XML từ 1 byte đến 1 MB.");
+
+        XmlReaderSettings settings = new XmlReaderSettings
+        {
+            DtdProcessing = DtdProcessing.Prohibit,
+            XmlResolver = null,
+            MaxCharactersInDocument = 1_000_000
+        };
+        using Stream stream = tep.OpenReadStream();
+        using XmlReader reader = XmlReader.Create(stream, settings);
+        XDocument doc = XDocument.Load(reader);
+
+        // Riêng sách vẫn chấp nhận định dạng DanhMucSach đã dùng trước đây.
+        string xsd = bang == "Sach" && doc.Root?.Name == "DanhMucSach"
+            ? "Sach.xsd" : "Bang/" + bang + ".xsd";
+        XmlSchemaSet schemas = new XmlSchemaSet { XmlResolver = null };
+        schemas.Add(null, DuongDan(xsd));
+        doc.Validate(schemas, null);
+        return doc;
+    }
     [HttpGet]
     public async Task<IActionResult> XemBang(string bang)
     {
@@ -232,4 +211,3 @@ public class XmlSachController(
         return doc;
     }
 }
-

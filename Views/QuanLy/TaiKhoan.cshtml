@@ -1,7 +1,14 @@
 @model List<QuanLySachWeb.Models.TaiKhoan>
 @{ ViewData["Title"] = "Quản lý tài khoản"; }
 <header class="page-heading"><h1>Quản lý tài khoản</h1>
-<a class="btn btn-primary" asp-controller="TaiKhoan" asp-action="Cap">Cấp tài khoản</a>
+<div class="actions">
+    @if (User.IsInRole("ChuCuaHang"))
+    {
+        <a class="btn btn-outline" asp-controller="XmlSach" asp-action="Index" asp-route-bang="TaiKhoan" asp-fragment="nap-xml">Nạp XML</a>
+        <a class="btn btn-outline" asp-controller="XmlSach" asp-action="XuatBang" asp-route-bang="TaiKhoan">Xuất XML</a>
+    }
+    <a class="btn btn-primary" asp-controller="TaiKhoan" asp-action="Cap">Cấp tài khoản</a>
+</div>
 </header>
 <div class="table-responsive">
     <table class="table">

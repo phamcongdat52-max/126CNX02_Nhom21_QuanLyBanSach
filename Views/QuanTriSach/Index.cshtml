@@ -5,7 +5,8 @@
     <div class="actions">
         @if (User.IsInRole("ChuCuaHang"))
         {
-            <a class="btn btn-outline" asp-controller="XmlSach" asp-action="Index">Nhập từ XML</a>
+            <a class="btn btn-outline" asp-controller="XmlSach" asp-action="Index" asp-route-bang="Sach" asp-fragment="nap-xml">Nạp XML</a>
+            <a class="btn btn-outline" asp-controller="XmlSach" asp-action="XuatBang" asp-route-bang="Sach">Xuất XML</a>
         }
         <a class="btn btn-primary" asp-action="Create">+ Thêm sách</a>
     </div>

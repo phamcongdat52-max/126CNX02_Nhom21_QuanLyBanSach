@@ -77,18 +77,60 @@ public class BanSachController(QuanLySachContext db) : Controller
     [HttpGet]
     public IActionResult XacNhan() => View();
 
-[Authorize(Roles = "NhanVien"), HttpGet]
-    public IActionResult ThanhToan() => View();
-
-    [Authorize(Roles = "NhanVien"), HttpPost]
-    public async Task<IActionResult> ThanhToan(string maHoaDon)
+    [Authorize(Roles = "NhanVien,ChuCuaHang"), HttpGet]
+    public async Task<IActionResult> ThanhToan(string? maHoaDon)
     {
-        var maNV = User.FindFirst("MaNhanVien")?.Value;
-        if (string.IsNullOrWhiteSpace(maNV)) return Forbid();
-        if (string.IsNullOrWhiteSpace(maHoaDon))
-            return BadRequest("Cần nhập mã hóa đơn.");
+        return await HienThiThanhToan(maHoaDon);
+    }
 
-        maHoaDon = maHoaDon.Trim();
+    private async Task<IActionResult> HienThiThanhToan(string? maHoaDon, string? maNhanVien = null)
+    {
+        var model = new XacNhanThanhToan
+        {
+            MaHoaDon = maHoaDon?.Trim() ?? "",
+            MaNhanVien = maNhanVien
+        };
+        if (model.MaHoaDon != "")
+        {
+            model.HoaDon = await TaoXML.ChiTiet<HoaDonBanSach>(db, "MaHoaDon", model.MaHoaDon);
+            if (model.HoaDon == null)
+                ModelState.AddModelError("", "Không tìm thấy hóa đơn.");
+            else
+            {
+                model.Khach = await TaoXML.ChiTiet<KhachHang>(db, "MaKhachHang", model.HoaDon.MaKhachHang);
+                var chiTiet = (await TaoXML.DanhSach<ChiTietHoaDon>(db))
+                    .Where(c => c.MaHoaDon == model.HoaDon.MaHoaDon).ToList();
+                model.TongTien = chiTiet.Sum(c => c.ThanhTien);
+                model.SoLuong = chiTiet.Sum(c => (long)c.SoLuongMua);
+                if (User.IsInRole("ChuCuaHang") && model.HoaDon.TrangThai == "Cho")
+                    model.NhanVien = (await TaoXML.DanhSach<NhanVien>(db)).OrderBy(n => n.HoTen).ToList();
+            }
+        }
+        return View("ThanhToan", model);
+    }
+
+    [Authorize(Roles = "NhanVien,ChuCuaHang"), HttpPost]
+    public async Task<IActionResult> ThanhToan(string? maHoaDon, string? maNhanVien)
+    {
+        maHoaDon = maHoaDon?.Trim();
+        if (string.IsNullOrWhiteSpace(maHoaDon))
+        {
+            ModelState.AddModelError("", "Cần nhập mã hóa đơn.");
+            return await HienThiThanhToan(maHoaDon, maNhanVien);
+        }
+
+        // Chủ cửa hàng chọn nhân viên phụ trách. Nhân viên dùng mã của chính mình.
+        string? maNV = User.IsInRole("ChuCuaHang")
+            ? maNhanVien?.Trim()
+            : User.FindFirst("MaNhanVien")?.Value;
+        if (string.IsNullOrWhiteSpace(maNV) ||
+            !await db.NhanVien.AnyAsync(n => n.MaNhanVien == maNV))
+        {
+            ModelState.AddModelError("", "Cần có nhân viên phụ trách hợp lệ để xác nhận thanh toán.");
+            return await HienThiThanhToan(maHoaDon, maNhanVien);
+        }
+
+        // Chỉ chuyển hóa đơn đang chờ. Tồn kho đã được trừ khi lập hóa đơn.
         var updated = await db.Database.ExecuteSqlInterpolatedAsync($"""
             UPDATE dbo.HoaDonBanSach
             SET TrangThai = 'DaThanhToan', MaNhanVien = {maNV}
@@ -98,13 +140,13 @@ public class BanSachController(QuanLySachContext db) : Controller
         if (updated != 1)
         {
             ModelState.AddModelError("", "Mã đơn không có hoặc đã được thanh toán.");
-            return View();
+            return await HienThiThanhToan(maHoaDon, maNhanVien);
         }
 
         if (!await TaoXML.DongBoSauKhiLuu(db))
             TempData["LoiDongBoXml"] = "Đã lưu dữ liệu SQL Server nhưng chưa cập nhật được XML. Hãy xuất lại XML.";
         TempData["ThongBao"] = $"Đã thanh toán đơn {maHoaDon}.";
-        return RedirectToAction(nameof(ThanhToan));
+        return RedirectToAction("HoaDon", "QuanLy", new { q = maHoaDon });
     }
 
     [Authorize(Roles = "ChuCuaHang"), HttpGet]
@@ -158,6 +200,17 @@ public class BaoCaoBanSach
     public long SoLuongBan { get; set; }
     public List<Sach> Sach { get; set; } = new List<Sach>();
     public Dictionary<string, long> DaBan { get; set; } = new Dictionary<string, long>();
+}
+
+public class XacNhanThanhToan
+{
+    public string MaHoaDon { get; set; } = "";
+    public string? MaNhanVien { get; set; }
+    public HoaDonBanSach? HoaDon { get; set; }
+    public KhachHang? Khach { get; set; }
+    public List<NhanVien> NhanVien { get; set; } = new List<NhanVien>();
+    public decimal TongTien { get; set; }
+    public long SoLuong { get; set; }
 }
 
 public class DatMuaForm

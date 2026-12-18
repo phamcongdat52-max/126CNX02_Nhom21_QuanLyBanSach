@@ -1,26 +1,70 @@
+@model QuanLySachWeb.Controllers.XacNhanThanhToan
 @{ ViewData["Title"] = "Xác nhận thanh toán"; }
 
 <header class="page-heading">
     <div>
         <h1>@ViewData["Title"]</h1>
-        <p>Nhập mã hóa đơn sau khi đã nhận thanh toán tại cửa hàng.</p>
+        <p>Kiểm tra hóa đơn và xác nhận sau khi đã nhận tiền tại cửa hàng.</p>
     </div>
+    <a class="btn btn-outline" asp-controller="QuanLy" asp-action="HoaDon">Danh sách hóa đơn</a>
 </header>
 
-@if (TempData["ThongBao"] is string message)
-{
-    <p class="notice" role="status">@message</p>
-}
-
-<form class="panel form-panel" asp-controller="BanSach" asp-action="ThanhToan" method="post">
-    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <div class="form-grid">
-        <label class="field">Mã hóa đơn
-            <input name="maHoaDon" value="@(Context.Request.Query["maHoaDon"].ToString())" required />
-        </label>
-    </div>
-    <div class="actions">
-        <button type="submit" class="btn btn-primary">Xác nhận đã thu tiền</button>
-        <a class="btn btn-outline" asp-controller="Sach" asp-action="Index">Về danh mục</a>
-    </div>
+<form class="panel filter" asp-controller="BanSach" asp-action="ThanhToan" method="get">
+    <label class="field">Mã hóa đơn
+        <input name="maHoaDon" value="@Model.MaHoaDon" placeholder="Ví dụ: HD - 01" required />
+    </label>
+    <button type="submit" class="btn btn-primary">Tìm hóa đơn</button>
 </form>
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+
+@if (Model.HoaDon != null)
+{
+    var hd = Model.HoaDon;
+    <section class="panel form-panel">
+        <header class="page-heading">
+            <h2>@hd.MaHoaDon</h2>
+            <span class="invoice-status @(hd.TrangThai == "Cho" ? "invoice-pending" : "invoice-paid")">
+                @(hd.TrangThai == "Cho" ? "Chờ thanh toán" : "Đã thanh toán")
+            </span>
+        </header>
+        <dl>
+            <dt>Khách hàng</dt><dd>@(Model.Khach?.HoTen ?? hd.MaKhachHang)</dd>
+            <dt>Ngày lập</dt><dd>@hd.NgayLap.ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt>Số lượng sách</dt><dd>@Model.SoLuong</dd>
+            <dt>Tổng tiền</dt><dd><strong>@Model.TongTien.ToString("N0") đ</strong></dd>
+        </dl>
+        @if (hd.TrangThai == "Cho" && Model.SoLuong > 0)
+        {
+            <form asp-controller="BanSach" asp-action="ThanhToan" method="post">
+                <input type="hidden" name="maHoaDon" value="@hd.MaHoaDon" />
+                @if (User.IsInRole("ChuCuaHang"))
+                {
+                    <label class="field">Nhân viên phụ trách
+                        <select name="maNhanVien" required>
+                            <option value="">-- Chọn nhân viên --</option>
+                            @foreach (var nv in Model.NhanVien)
+                            {
+                                <option value="@nv.MaNhanVien" selected="@(Model.MaNhanVien == nv.MaNhanVien)">@nv.MaNhanVien - @nv.HoTen (@nv.VaiTro)</option>
+                            }
+                        </select>
+                    </label>
+                    @if (Model.NhanVien.Count == 0)
+                    {
+                        <p class="text-danger">Chưa có nhân viên. <a asp-controller="NhanVien" asp-action="Create">Thêm nhân viên</a> để xác nhận.</p>
+                    }
+                }
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary" disabled="@(User.IsInRole("ChuCuaHang") && Model.NhanVien.Count == 0)">Xác nhận đã thu tiền</button>
+                </div>
+            </form>
+        }
+        else if (hd.TrangThai == "DaThanhToan")
+        {
+            <p>Hóa đơn này đã được thanh toán. Nhân viên phụ trách: @hd.MaNhanVien.</p>
+        }
+        else
+        {
+            <p class="text-danger">Hóa đơn chưa có chi tiết sách để thanh toán.</p>
+        }
+    </section>
+}

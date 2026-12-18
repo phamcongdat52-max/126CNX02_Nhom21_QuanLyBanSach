@@ -23,8 +23,16 @@ public class QuanLyController(QuanLySachContext db) : Controller
                      select new DongBan { HoaDon = h, Khach = k, ChiTiet = c, TenSach = s.TenSach };
         var query = orders;
         if (!string.IsNullOrWhiteSpace(q))
-            query = query.Where(x => x.HoaDon.MaHoaDon.Contains(q) || x.Khach.HoTen.Contains(q)
-                || x.ChiTiet.MaSach.Contains(q) || x.TenSach.Contains(q));
+        {
+            string tuKhoa = TimKiem.ChuanHoa(q);
+            // Tìm các mã hóa đơn phù hợp, giữ đủ chi tiết để tính đúng tổng tiền.
+            var maPhuHop = orders.Where(x => TimKiem.ChuanHoa(x.HoaDon.MaHoaDon).Contains(tuKhoa)
+                || TimKiem.ChuanHoa(x.Khach.HoTen).Contains(tuKhoa)
+                || TimKiem.ChuanHoa(x.ChiTiet.MaSach).Contains(tuKhoa)
+                || TimKiem.ChuanHoa(x.TenSach).Contains(tuKhoa))
+                .Select(x => x.HoaDon.MaHoaDon).ToHashSet();
+            query = query.Where(x => maPhuHop.Contains(x.HoaDon.MaHoaDon));
+        }
         if (trangThai is "Cho" or "DaThanhToan")
             query = query.Where(x => x.HoaDon.TrangThai == trangThai);
         ViewBag.Q = q;

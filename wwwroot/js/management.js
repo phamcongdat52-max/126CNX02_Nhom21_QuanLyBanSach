@@ -1,3 +1,11 @@
+// Chuẩn hóa từ khóa tìm kiếm, giữ nguyên nội dung hiển thị trên trang.
+function chuanHoaTimKiem(chuoi) {
+    return chuoi.trim().toLocaleLowerCase("vi")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+}
+
 for (const table of document.querySelectorAll(".table-responsive > .table")) {
     if (table.closest(".invoice") || table.hasAttribute("data-no-filter")) continue;
 
@@ -44,12 +52,12 @@ for (const table of document.querySelectorAll(".table-responsive > .table")) {
 
     function refresh() {
         let found = 0;
-        const keyword = search.value.trim().toLocaleLowerCase("vi");
+        const keyword = chuanHoaTimKiem(search.value);
         for (const row of rows) {
             const stock = Number(row.cells[stockIndex]?.textContent);
             const excluded = (filter.value === "low" && stock > 5) || (filter.value === "out" && stock !== 0);
             const wrongCategory = categories.value && row.cells[categoryIndex].firstChild.textContent.trim() !== categories.value;
-            row.hidden = excluded || wrongCategory || !row.textContent.toLocaleLowerCase("vi").includes(keyword);
+            row.hidden = excluded || wrongCategory || !chuanHoaTimKiem(row.textContent).includes(keyword);
             if (!row.hidden) found++;
         }
         count.textContent = found + " kết quả";
@@ -91,11 +99,11 @@ if (inventory) {
     if (new URLSearchParams(location.search).get("sapHet") === "true") stock.value = "low";
 
     function showBooks() {
-        const query = search.value.trim().toLocaleLowerCase("vi");
+        const query = chuanHoaTimKiem(search.value);
         let count = 0;
         for (const card of cards) {
             const quantity = Number(card.dataset.stock);
-            card.hidden = !card.textContent.toLocaleLowerCase("vi").includes(query)
+            card.hidden = !chuanHoaTimKiem(card.textContent).includes(query)
                 || (category.value !== "" && card.dataset.category !== category.value)
                 || (stock.value === "low" && quantity > 5)
                 || (stock.value === "out" && quantity !== 0);

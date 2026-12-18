@@ -3,7 +3,14 @@
 
 <header class="page-heading">
     <h1>@ViewData["Title"]</h1>
+    <div class="actions">
+    @if (User.IsInRole("ChuCuaHang"))
+    {
+        <a class="btn btn-outline" asp-controller="XmlSach" asp-action="Index" asp-route-bang="NhanVien" asp-fragment="nap-xml">Nạp XML</a>
+        <a class="btn btn-outline" asp-controller="XmlSach" asp-action="XuatBang" asp-route-bang="NhanVien">Xuất XML</a>
+    }
     <a asp-action="Create" class="btn btn-primary">+ Thêm nhân viên</a>
+</div>
 </header>
 <section class="records">
 <h2>Danh sách nhân viên</h2>

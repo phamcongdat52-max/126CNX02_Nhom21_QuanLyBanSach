@@ -179,6 +179,9 @@ dt{color:var(--mute)}dd{margin:0}
 .access .form-grid{grid-template-columns:1fr}
 .empty-state{text-align:center;color:var(--mute)}
 .notice{border-left:4px solid var(--brass)}
+.invoice-status{display:inline-block;border-radius:6px;padding:5px 12px;font-size:13px;font-weight:600;border:1px solid transparent}
+.invoice-pending{background:#fff1cc;border-color:#e4c77e;color:#78510b}
+.invoice-paid{background:#e5f1df;border-color:#b1cba2;color:#2e6035}
 /* Bìa sách */
 .book{--c:#37584b;--tint:#e2eadb;transition:transform .2s,box-shadow .2s;min-width:0}
 .book:nth-child(4n+2){--c:#873f47;--tint:#f4dfd6}

@@ -23,15 +23,16 @@ public class SachController : Controller
         tuKhoa = tuKhoa?.Trim();
         if (!string.IsNullOrEmpty(tuKhoa))
         {
+            string tuKhoaTim = TimKiem.ChuanHoa(tuKhoa);
             var ketQua = new List<Sach>();
             foreach (var dong in doc.XPathSelectElements("/DuLieu/Sach[TenSach or TheLoai]"))
             {
-                var ten = dong.Element("TenSach")!.Value;
-                var loai = dong.Element("TheLoai")!.Value;
-                if (dong.Element("TacGia")!.Value.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase) ||
-                    dong.Element("MaSach")!.Value.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase) ||
-                    ten.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase) ||
-                    loai.Contains(tuKhoa, StringComparison.OrdinalIgnoreCase))
+                string ten = TimKiem.ChuanHoa(dong.Element("TenSach")?.Value);
+                string loai = TimKiem.ChuanHoa(dong.Element("TheLoai")?.Value);
+                string tacGia = TimKiem.ChuanHoa(dong.Element("TacGia")?.Value);
+                string maSach = TimKiem.ChuanHoa(dong.Element("MaSach")?.Value);
+                if (tacGia.Contains(tuKhoaTim) || maSach.Contains(tuKhoaTim) ||
+                    ten.Contains(tuKhoaTim) || loai.Contains(tuKhoaTim))
                     ketQua.Add(TaoXML.DocDong<Sach>(dong));
             }
             sach = ketQua;

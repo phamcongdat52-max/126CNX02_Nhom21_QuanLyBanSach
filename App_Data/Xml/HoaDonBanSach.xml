@@ -12,4 +12,11 @@
     <NgayLap>2026-12-17T16:02:32</NgayLap>
     <TrangThai>Cho</TrangThai>
   </HoaDonBanSach>
+  <HoaDonBanSach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaHoaDon>HD - 03</MaHoaDon>
+    <MaKhachHang>KH001</MaKhachHang>
+    <MaNhanVien>NV003</MaNhanVien>
+    <NgayLap>2026-12-17T22:41:06</NgayLap>
+    <TrangThai>DaThanhToan</TrangThai>
+  </HoaDonBanSach>
 </DuLieu>

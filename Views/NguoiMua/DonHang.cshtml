@@ -14,7 +14,7 @@
 {
     var ds = chiTiet.Where(c => c.MaHoaDon == hd.MaHoaDon).ToList();
     <section class="panel invoice">
-        <header class="page-heading"><h2>@hd.MaHoaDon</h2><strong>@(hd.TrangThai == "Cho" ? "Chờ thanh toán tại quầy" : "Đã thanh toán")</strong></header>
+        <header class="page-heading"><h2>@hd.MaHoaDon</h2><span class="invoice-status @(hd.TrangThai == "Cho" ? "invoice-pending" : "invoice-paid")">@(hd.TrangThai == "Cho" ? "Chờ thanh toán tại quầy" : "Đã thanh toán")</span></header>
         <p>@hd.NgayLap.ToString("dd/MM/yyyy HH:mm")</p>
         @foreach (var ct in ds)
         {

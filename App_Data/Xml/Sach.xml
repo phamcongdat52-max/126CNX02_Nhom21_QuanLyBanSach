@@ -30,4 +30,24 @@
     <GiaBan>120000.00</GiaBan>
     <SoLuongTon>98</SoLuongTon>
   </Sach>
+  <Sach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaSach>S-A04</MaSach>
+    <TenSach>Tôi thấy hoa vàng trên cỏ xanh</TenSach>
+    <TacGia>Nguyên Nhật Ánh</TacGia>
+    <TheLoai>Tiểu Thuyết</TheLoai>
+    <NhaXuatBan>Kim Đồng</NhaXuatBan>
+    <GiaNhap>80000.00</GiaNhap>
+    <GiaBan>125000.01</GiaBan>
+    <SoLuongTon>226</SoLuongTon>
+  </Sach>
+  <Sach xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaSach>S-A06</MaSach>
+    <TenSach>Cho tôi xin một vé đi tuổi thơ</TenSach>
+    <TacGia>Nguyên Nhật Ánh</TacGia>
+    <TheLoai>Tiểu Thuyết</TheLoai>
+    <NhaXuatBan>Kim Đồng</NhaXuatBan>
+    <GiaNhap>80000.00</GiaNhap>
+    <GiaBan>125000.00</GiaBan>
+    <SoLuongTon>318</SoLuongTon>
+  </Sach>
 </DuLieu>

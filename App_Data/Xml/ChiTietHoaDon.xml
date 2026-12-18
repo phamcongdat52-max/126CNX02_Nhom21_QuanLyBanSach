@@ -14,4 +14,11 @@
     <DonGia>120000.00</DonGia>
     <ThanhTien>120000.00</ThanhTien>
   </ChiTietHoaDon>
+  <ChiTietHoaDon xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <MaHoaDon>HD - 03</MaHoaDon>
+    <MaSach>S-A06</MaSach>
+    <SoLuongMua>2</SoLuongMua>
+    <DonGia>125000.00</DonGia>
+    <ThanhTien>250000.00</ThanhTien>
+  </ChiTietHoaDon>
 </DuLieu>

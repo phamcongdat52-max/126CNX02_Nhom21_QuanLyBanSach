@@ -50,6 +50,9 @@
                 @if (User.IsInRole("NhanVien"))
                 {
                      <a href="/NhapKho">Nhập kho</a>
+                }
+                @if (User.IsInRole("NhanVien") || User.IsInRole("ChuCuaHang"))
+                {
                      <a href="/BanSach/ThanhToan">Thanh toán</a>
                 }
                 @if (User.Identity?.IsAuthenticated == true)

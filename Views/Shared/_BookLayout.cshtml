@@ -39,8 +39,8 @@
         if (isStaff)
         {
             menus["Hóa đơn"].Add(("Lập hóa đơn từ giỏ hàng", "GioHang", "Index"));
-            menus["Hóa đơn"].Add(("Thanh toán", "BanSach", "ThanhToan"));
         }
+        menus["Hóa đơn"].Add(("Thanh toán", "BanSach", "ThanhToan"));
     }
 }
 <!doctype html>
@@ -71,6 +71,29 @@
                         {
                             <a asp-controller="@link.Controller" asp-action="@link.Action"
                                aria-current="@(controller == link.Controller && action == link.Action ? "page" : null)">@link.Label</a>
+                        }
+                        @if (isOwner)
+                        {
+                            string? bangXml = menu.Key switch
+                            {
+                                "Quản lý sách" => "Sach",
+                                "Khách hàng" => "KhachHang",
+                                "Nhân viên" => "NhanVien",
+                                "Tài khoản" => "TaiKhoan",
+                                "Phiếu nhập" => "PhieuNhapSach",
+                                "Hóa đơn" => "HoaDonBanSach",
+                                _ => null
+                            };
+                            if (bangXml != null)
+                            {
+                                <a asp-controller="XmlSach" asp-action="Index" asp-route-bang="@bangXml" asp-fragment="nap-xml">Nạp XML</a>
+                                <a asp-controller="XmlSach" asp-action="XuatBang" asp-route-bang="@bangXml">Xuất XML</a>
+                                if (bangXml == "HoaDonBanSach")
+                                {
+                                    <a asp-controller="XmlSach" asp-action="Index" asp-route-bang="ChiTietHoaDon" asp-fragment="nap-xml">Nạp chi tiết XML</a>
+                                    <a asp-controller="XmlSach" asp-action="XuatBang" asp-route-bang="ChiTietHoaDon">Xuất chi tiết XML</a>
+                                }
+                            }
                         }
                     </div>
                 </details>
@@ -126,6 +149,3 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
-
-
-
