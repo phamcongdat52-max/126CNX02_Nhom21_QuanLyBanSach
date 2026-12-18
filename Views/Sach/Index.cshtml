@@ -16,9 +16,16 @@
 </header>
 
 <form class="search-bar" asp-controller="Sach" asp-action="Index" method="get" role="search">
-    <label class="field" for="tuKhoa">Tên sách, mã, tác giả hoặc thể loại
-        <input id="tuKhoa" name="tuKhoa" value="@keyword" type="search" placeholder="Ví dụ: Lập trình C#" />
-    </label>
+    <div class="live-search" data-live-search data-url="@Url.Action("LiveSearch", "Sach")">
+        <label for="tuKhoa">Tên sách, mã, tác giả hoặc thể loại</label>
+        <input id="tuKhoa" name="tuKhoa" value="@keyword" type="search"
+               placeholder="Ví dụ: Lập trình C#" autocomplete="off"
+               aria-controls="goiYTimKiem" />
+        <div id="goiYTimKiem" class="live-search-results" hidden>
+            <p class="live-search-status" role="status" aria-live="polite"></p>
+            <ul aria-label="Gợi ý sách"></ul>
+        </div>
+    </div>
     <label class="field">Thể loại
         <select name="theLoai">
             <option value="">Tất cả thể loại</option>
@@ -119,4 +126,6 @@ else
     </section>
 }
 
-
+@section Scripts {
+    <script src="~/js/live-search.js" asp-append-version="true" defer></script>
+}

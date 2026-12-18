@@ -261,3 +261,19 @@ main>h1{margin:18px 0 24px}
 .storefront .book-order .price{flex-basis:100%}
 .storefront .book-order .btn{padding:9px 12px;font-size:13px}
 .storefront .book-order .btn-primary{background:#204b3f;color:white;border-color:#204b3f}
+
+/* Gợi ý Live Search trong danh mục sách */
+.search-bar > .live-search{position:relative;flex:2 1 245px;min-width:0}
+.live-search > label{display:block;margin:0 0 6px}
+.live-search-results{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:4;
+  max-height:360px;overflow:auto;background:var(--paper);border:1px solid var(--line);
+  border-radius:8px;box-shadow:0 12px 26px #49331226}
+.live-search-results ul{list-style:none;padding:0;margin:0}
+.live-search-status{margin:0;padding:10px 12px;color:var(--mute);font-size:13px}
+.live-search-results li+li{border-top:1px solid var(--line)}
+.live-search-results a{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:3px 12px;padding:10px 12px;text-decoration:none;color:var(--text)}
+.live-search-results a:hover,.live-search-results a:focus-visible{background:var(--head-bg)}
+.live-search-results a strong{grid-column:1/-1;font-size:14px;overflow-wrap:anywhere}
+.live-search-results a span{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.live-search-results a .live-search-price{font-weight:600;color:var(--ink2);white-space:nowrap}
